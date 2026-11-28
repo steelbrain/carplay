@@ -138,10 +138,13 @@ build stops and names the missing ones.
 
 ## Cutting a release
 
+First move the entries under Unreleased in `CHANGELOG.md` to the new version, and raise the
+versions (AGENTS.md, Changelog). Then:
+
 ```sh
-git tag v0.0.0 && git push origin v0.0.0   # v and the app's versionName
+git tag v0.1.0 && git push origin v0.1.0   # v and the app's versionName
 gh run watch          # pick the Release run
-gh release view v0.0.0
+gh release view v0.1.0
 ```
 
 ## Keeping it current

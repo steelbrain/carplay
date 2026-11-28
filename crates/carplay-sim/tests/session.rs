@@ -96,7 +96,7 @@ fn start_receiver_pairing(
         model: "CarPlay".into(),
         manufacturer: "Test".into(),
         source_version: SOURCE_VERSION.into(),
-        firmware_revision: "0.0.0".into(),
+        firmware_revision: "0.1.0".into(),
         bluetooth_address: Some("02:00:00:00:00:02".parse().unwrap()),
         display: DisplayInfo {
             uuid: DISPLAY_UUID.into(),

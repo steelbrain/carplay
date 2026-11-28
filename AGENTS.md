@@ -104,6 +104,21 @@ checked against the code; say what happened, then what to do; no slogans, no "se
 exactly as iOS labels them. Screenshots come from
 `crates/carplay-media/examples/home_shots.rs`, never from Apple's CarPlay UI.
 
+## Changelog
+
+`CHANGELOG.md` says what changes for users in each release. Keep it current:
+
+- In the same commit as any change a user would notice (a feature, a fix, a changed
+  behaviour, requirement or default, a new language), add an entry under "Unreleased".
+  Refactors, tests, CI and changes to the docs alone stay out.
+- One plain sentence per entry: what changed for the user, on which platform, following the
+  copy rules below. No commit hashes or internal names.
+- Cutting a release: rename "Unreleased" to the version and date (`## 0.2.0 (YYYY-MM-DD)`)
+  and put a new empty "Unreleased" above it; raise `version` under `[workspace.package]` in
+  `Cargo.toml`, and `versionName` and `versionCode` in `android/app/build.gradle.kts` (an
+  APK updates an installed app only with a higher `versionCode`); commit, then tag
+  `v<version>` (`docs/ci.md`).
+
 ## Git
 
 - Work on branch `development` or a branch off it. Never commit to, merge into or push

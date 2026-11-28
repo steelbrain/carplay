@@ -648,7 +648,7 @@ pub(crate) mod tests {
             model: "CarPlay".into(),
             manufacturer: "Test".into(),
             source_version: SOURCE_VERSION.into(),
-            firmware_revision: "0.0.0".into(),
+            firmware_revision: "0.1.0".into(),
             bluetooth_address: Some("9C:12:21:D7:25:81".parse().unwrap()),
             display: DisplayInfo {
                 uuid: "e5f7a68d-7b0f-4305-984b-974f677a150b".into(),

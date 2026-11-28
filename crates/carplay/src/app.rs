@@ -3932,7 +3932,7 @@ mod platform {
                 model: "CarPlay".into(),
                 manufacturer: "Test".into(),
                 source_version: carplay_airplay::info::SOURCE_VERSION.into(),
-                firmware_revision: "0.0.0".into(),
+                firmware_revision: "0.1.0".into(),
                 bluetooth_address: None,
                 display: DisplayInfo {
                     uuid: display_uuid(&identity),

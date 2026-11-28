@@ -215,7 +215,7 @@ checksum = "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c"
 
 [[package]]
 name = "carplay"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "anyhow",
  "bytes",
@@ -247,7 +247,7 @@ dependencies = [
 
 [[package]]
 name = "carplay-airplay"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "bytes",
  "carplay-hap",
@@ -267,7 +267,7 @@ dependencies = [
 
 [[package]]
 name = "carplay-android"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "anyhow",
  "bytes",
@@ -294,7 +294,7 @@ dependencies = [
 
 [[package]]
 name = "carplay-bluetooth"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "bluer",
  "dbus",
@@ -307,7 +307,7 @@ dependencies = [
 
 [[package]]
 name = "carplay-hap"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "aes",
  "bytes",
@@ -331,7 +331,7 @@ dependencies = [
 
 [[package]]
 name = "carplay-iap2"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "bytes",
  "carplay-mfi",
@@ -346,7 +346,7 @@ dependencies = [
 
 [[package]]
 name = "carplay-media"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "bytes",
  "carplay-ui",
@@ -364,7 +364,7 @@ dependencies = [
 
 [[package]]
 name = "carplay-metadata"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "bytes",
  "carplay-iap2",
@@ -377,7 +377,7 @@ dependencies = [
 
 [[package]]
 name = "carplay-mfi"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "cms",
  "der",
@@ -389,7 +389,7 @@ dependencies = [
 
 [[package]]
 name = "carplay-net"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "dbus",
  "dbus-tokio",
@@ -405,7 +405,7 @@ dependencies = [
 
 [[package]]
 name = "carplay-notices"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "anyhow",
  "serde_json",
@@ -413,7 +413,7 @@ dependencies = [
 
 [[package]]
 name = "carplay-sim"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "bytes",
  "carplay-airplay",
@@ -432,7 +432,7 @@ dependencies = [
 
 [[package]]
 name = "carplay-ui"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "egui",
  "skrifa",

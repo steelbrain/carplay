@@ -75,6 +75,7 @@ The receiver's screens are in English, 简体中文, Français, Italiano, 日本
   [Troubleshooting](docs/troubleshooting.md)
 - [Building](docs/building.md), [Development](docs/development.md),
   [CI and releases](docs/ci.md), [Home screen design](docs/design/ui.md)
+- [Changelog](CHANGELOG.md)
 
 ## Licence
 

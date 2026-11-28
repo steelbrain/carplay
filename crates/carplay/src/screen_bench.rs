@@ -90,7 +90,7 @@ fn services(width: u32, height: u32) -> ReceiverServices {
         model: "CarPlay".into(),
         manufacturer: "Test".into(),
         source_version: SOURCE_VERSION.into(),
-        firmware_revision: "0.0.0".into(),
+        firmware_revision: "0.1.0".into(),
         bluetooth_address: None,
         display: DisplayInfo {
             uuid: DISPLAY_UUID.into(),
