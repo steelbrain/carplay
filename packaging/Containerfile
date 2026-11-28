@@ -1,0 +1,80 @@
+# Build environment for the single-file release binaries (packaging/build-release.sh).
+#
+# Debian 11 (glibc 2.31): a binary links against the oldest glibc it is built with, so the
+# result runs on any distribution with glibc 2.31 or newer. In the image:
+#
+# - static FFmpeg (libavcodec, libavutil and libswresample, which FFmpeg's Opus decoder
+#   needs; decoders only), libopus and SDL 2, for x86_64 and aarch64, in
+#   /opt/carplay-deps/<arch>. SDL is the source in the sdl2-sys crate that Cargo.lock names
+#   (its Rust bindings are for that SDL), with packaging/sdl2-pulseaudio-connect.patch;
+# - the development files SDL's cmake build needs to compile its X11, Wayland, KMSDRM, ALSA,
+#   PulseAudio, PipeWire, D-Bus and udev support, all of which SDL loads with dlopen at run
+#   time (amd64 and arm64, Debian multiarch);
+# - the aarch64 cross compiler and a Rust toolchain with both targets.
+#
+# Sources are checked against the SHA-256 sums below.
+
+FROM docker.io/library/debian:bullseye
+
+ARG RUST_VERSION=1.99.1
+ARG RUSTUP_VERSION=1.29.3
+ARG RUSTUP_SHA256=b1c8cb14e30889e7e2999e6b69e62d9e9b9ffc0f4df8180564d306d9680e6c55
+ARG FFMPEG_VERSION=9.0.2
+ARG FFMPEG_SHA256=8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e
+ARG OPUS_VERSION=1.6.1
+ARG OPUS_SHA256=6ffcb593207be92584df15b32466ed64bbec99109f007c82205f0194572411a1
+
+ENV DEBIAN_FRONTEND=noninteractive LANG=C.UTF-8
+
+# Debian 11's security support has ended and its pool is moving to archive.debian.org (the
+# security pool on deb.debian.org already misses files), so every suite comes from there.
+# bullseye-backports has PipeWire 0.3.65 (SDL needs >= 0.3.20; bullseye has 0.3.19) and
+# libdecor (Wayland window decorations).
+RUN dpkg --add-architecture arm64 \
+ && rm -f /etc/apt/sources.list.d/* \
+ && printf 'deb http://archive.debian.org/debian %s main\n' bullseye bullseye-updates \
+      bullseye-backports > /etc/apt/sources.list \
+ && echo 'deb http://archive.debian.org/debian-security bullseye-security main' \
+      >> /etc/apt/sources.list \
+ && apt-get -o Acquire::Check-Valid-Until=false update \
+ && sdl_deps='libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxi-dev libxss-dev \
+      libxfixes-dev libxinerama-dev libxkbcommon-dev libwayland-dev libegl-dev libgles-dev \
+      libgl-dev libdrm-dev libgbm-dev libasound2-dev libpulse-dev libdbus-1-dev libudev-dev' \
+ && apt-get install -y --no-install-recommends \
+      ca-certificates curl xz-utils file binutils build-essential cmake make nasm pkg-config \
+      wayland-protocols crossbuild-essential-arm64 \
+      $(for p in $sdl_deps; do echo "$p:amd64 $p:arm64"; done) \
+ && apt-get install -y --no-install-recommends -t bullseye-backports \
+      libpipewire-0.3-dev:amd64 libpipewire-0.3-dev:arm64 \
+      libdecor-0-dev:amd64 libdecor-0-dev:arm64 \
+ && rm -rf /var/lib/apt/lists/*
+
+ENV RUSTUP_HOME=/usr/local/rustup CARGO_HOME=/usr/local/cargo PATH=/usr/local/cargo/bin:$PATH
+RUN curl -sSfLo /tmp/rustup-init \
+      "https://static.rust-lang.org/rustup/archive/${RUSTUP_VERSION}/x86_64-unknown-linux-gnu/rustup-init" \
+ && echo "${RUSTUP_SHA256}  /tmp/rustup-init" | sha256sum -c - \
+ && chmod +x /tmp/rustup-init \
+ && /tmp/rustup-init -y --no-modify-path --profile minimal \
+      --default-toolchain "${RUST_VERSION}" --target aarch64-unknown-linux-gnu \
+      --component clippy \
+ && rm /tmp/rustup-init \
+ && rustc --version
+
+# The version and checksum of sdl2-sys in Cargo.lock (build-in-container.sh checks that the
+# crate here is the one Cargo.lock names).
+ARG SDL2_SYS_VERSION=0.39.0
+ARG SDL2_SYS_SHA256=7c6f83100927a1ac6c5b7be4b3c570570bde498ab9c1ac7bd389498d422967dd
+RUN mkdir -p /usr/local/src/carplay-deps \
+ && cd /usr/local/src/carplay-deps \
+ && curl -sSfLO "https://ffmpeg.org/releases/ffmpeg-${FFMPEG_VERSION}.tar.xz" \
+ && curl -sSfLO "https://downloads.xiph.org/releases/opus/opus-${OPUS_VERSION}.tar.gz" \
+ && curl -sSfLo "sdl2-sys-${SDL2_SYS_VERSION}.crate" \
+      "https://static.crates.io/crates/sdl2-sys/${SDL2_SYS_VERSION}/download" \
+ && printf '%s  %s\n' "${FFMPEG_SHA256}" "ffmpeg-${FFMPEG_VERSION}.tar.xz" \
+      "${OPUS_SHA256}" "opus-${OPUS_VERSION}.tar.gz" \
+      "${SDL2_SYS_SHA256}" "sdl2-sys-${SDL2_SYS_VERSION}.crate" | sha256sum -c -
+
+COPY sdl2-pulseaudio-connect.patch /usr/local/src/carplay-deps/
+COPY build-deps.sh /usr/local/bin/carplay-build-deps
+RUN carplay-build-deps x86_64 "${FFMPEG_VERSION}" "${OPUS_VERSION}" "${SDL2_SYS_VERSION}"
+RUN carplay-build-deps aarch64 "${FFMPEG_VERSION}" "${OPUS_VERSION}" "${SDL2_SYS_VERSION}"

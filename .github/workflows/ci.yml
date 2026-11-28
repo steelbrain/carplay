@@ -1,0 +1,170 @@
+# Lints and compile-checks the workspace and the Android app, and validates the message
+# catalogs, on every push to a branch and on pull requests. Uses no secrets: every build
+# here embeds the public development identity (identities/dev-identity/). See docs/ci.md.
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  # A newer push replaces the run in progress, except on master, where every commit is checked.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
+
+env:
+  CARGO_TERM_COLOR: always
+  # The Rust toolchain of the Android job. Keep it the same as the container images below
+  # (rust:<version>-trixie) and in release.yml.
+  RUST_VERSION: 1.100.0
+  CARGO_NDK_VERSION: 4.1.2
+
+jobs:
+  # rustfmt and clippy over the whole workspace, on Linux so the Linux-only crates
+  # (carplay-net, carplay-bluetooth, the Linux parts of carplay-media and carplay) are
+  # covered. Clippy is the workspace's compile check.
+  lint:
+    runs-on: ubuntu-24.04
+    container: rust:1.100.0-trixie
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: rustfmt and clippy
+        run: rustup component add rustfmt clippy
+
+      - name: cargo fmt
+        run: cargo fmt --all --check
+
+      # The system libraries the workspace links on Linux.
+      - name: System packages
+        if: ${{ !cancelled() }}
+        run: |
+          apt-get update -qq
+          DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
+            pkg-config libdbus-1-dev libsdl2-dev libavcodec-dev libavutil-dev \
+            libswresample-dev libopus-dev clang > /dev/null
+
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        if: ${{ !cancelled() }}
+        with:
+          save-if: ${{ github.ref == 'refs/heads/master' }}
+
+      # CARPLAY_EMBED_IDENTITY_DIR is unset and identities/offline-mfi/ is git-ignored, so
+      # carplay-mfi's build script embeds identities/dev-identity/.
+      - name: cargo clippy
+        if: ${{ !cancelled() }}
+        run: cargo clippy --locked --workspace --all-targets -- -D warnings
+
+  # The app's compile check and Android lint: the Kotlin code, the resources and
+  # libcarplay_android.so for the three ABIs (with the development identity).
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      # The library is built with Rust's dev profile, without debug info: it compiles the
+      # same code as the release profile in a fraction of the time and keeps the cache small.
+      CARGO_PROFILE_DEV_DEBUG: 0
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: gradle/actions/wrapper-validation@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+
+      - uses: ./.github/actions/android-tools
+        with:
+          rust-version: ${{ env.RUST_VERSION }}
+
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.ref == 'refs/heads/master' }}
+
+      - name: cargo-ndk
+        run: cargo install --locked cargo-ndk --version "$CARGO_NDK_VERSION"
+
+      - name: Restore the Gradle cache
+        id: gradle-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('android/**/*.gradle.kts', 'android/gradle.properties', 'android/gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: gradle-${{ runner.os }}-
+
+      - name: assembleDebug lintDebug
+        working-directory: android
+        run: ./gradlew assembleDebug lintDebug -Pcarplay.rustProfile=debug --no-daemon --stacktrace
+
+      - name: Lint report
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lint-report
+          path: android/app/build/reports/lint-results-debug.*
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Save the Gradle cache
+        if: github.ref == 'refs/heads/master' && steps.gradle-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ steps.gradle-cache.outputs.cache-primary-key }}
+
+  # The message catalogs (crates/carplay-ui/locales/): complete, translated, in line with
+  # en.toml, and drawable with the bundled Chinese and Japanese fonts.
+  translations:
+    runs-on: ubuntu-24.04
+    # Debian trixie: subset-fonts.sh cuts the fonts from its fonts-noto-cjk with its fontTools.
+    container: rust:1.100.0-trixie
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The checkout belongs to the runner's user, not the container's root.
+      - name: Let git use the checkout
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.ref == 'refs/heads/master' }}
+
+      # Keys, placeholders and plural forms against en.toml, the glyphs of the bundled CJK
+      # subsets, and the sources' keys.
+      - name: Catalog tests
+        run: cargo test --locked -p carplay-ui
+
+      - name: Every message is translated
+        if: ${{ !cancelled() }}
+        run: cargo test --locked -p carplay-ui --lib -- --ignored every_message_is_translated
+
+      # Before the sync below, which may rewrite the catalogs the fonts are cut from.
+      - name: The CJK font subsets are up to date
+        if: ${{ !cancelled() }}
+        run: |
+          crates/carplay-ui/assets/subset-fonts.sh --install
+          if ! git diff --exit-code --stat -- 'crates/carplay-ui/assets/*.otf'; then
+            echo "::error::The Chinese and Japanese font subsets are out of date. Run crates/carplay-ui/assets/subset-fonts.sh as its header says and commit the .otf files."
+            exit 1
+          fi
+
+      - name: The catalogs are in line with en.toml
+        if: ${{ !cancelled() }}
+        run: |
+          cargo test --locked -p carplay-ui --lib -- --ignored sync_catalogs
+          if ! git diff --exit-code -- crates/carplay-ui/locales; then
+            echo "::error::The locale files are not in line with en.toml. Run cargo test -p carplay-ui --lib -- --ignored sync_catalogs and commit crates/carplay-ui/locales."
+            exit 1
+          fi

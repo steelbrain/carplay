@@ -1,0 +1,29 @@
+[package]
+name = "carplay-net"
+description = "Linux network plumbing for wireless CarPlay: SoftAP (hostapd or wpa_supplicant), DHCP server, interface setup, mDNS."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+thiserror.workspace = true
+tracing.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+# NetworkManager's saved connection and passphrase (read only). The same version bluer
+# brings, so carplay-bluetooth's `vendored-dbus` feature applies to it too.
+dbus = "0.9"
+# firewalld's reloads and restarts, heard on the system bus (the version bluer brings).
+dbus-tokio = "0.7"
+futures.workspace = true
+mdns-sd = "0.22"
+nix = { version = "0.31", features = ["fs", "net", "signal", "socket", "user"] }
+# `nft -j list ruleset`, read by the firewall's nftables check.
+serde_json.workspace = true
+socket2 = { version = "0.6", features = ["all"] }
+tokio.workspace = true
+
+[lints]
+workspace = true

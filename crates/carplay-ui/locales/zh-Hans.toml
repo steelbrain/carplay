@@ -1,0 +1,711 @@
+# 简体中文 (zh-Hans): the words of the receiver's screens, translated from en.toml, whose
+# header explains the format. This file is rewritten from en.toml when English
+# changes (`sync_catalogs` in crates/carplay-ui/src/i18n/tests.rs), keeping the
+# translations: the notes above the messages are en.toml's, and notes of your own
+# here would not survive.
+
+same-as-english = ["keyboard.shift"]
+
+[button]
+# Buttons say what they do. They are short: most sit side by side or beside a page title.
+quit = "退出"
+# Opens pairing for 3 minutes; also the main page's title then (main.pairing.title).
+pair = "配对新iPhone"
+# Shown while CarPlay runs and this screen was opened from CarPlay's dock.
+back-to-carplay = "返回CarPlay车载"
+disconnect = "断开连接"
+save = "存储"
+# Ends typing the name (also the keyboard's Done key).
+done = "完成"
+# Goes back one page.
+back = "返回"
+# On one paired iPhone's page; it asks first (phone.forget.confirm).
+forget-phone = "忽略此iPhone"
+# Confirms forgetting the iPhone.
+forget = "忽略"
+cancel = "取消"
+# Fixes the problems the receiver can fix by itself (it may ask for the computer's password).
+fix = "修复"
+# Shows and hides a problem's technical details.
+details = "详细信息"
+hide-details = "隐藏详细信息"
+
+[main.starting]
+# Under the status line (status.*) while the receiver starts.
+wait = "请稍候。"
+# The same, while a problem shows above it.
+fix = "修复上方的问题后即可继续。"
+
+[main.stopped]
+# The receiver stopped for a problem shown above (finding.cannot-start.*).
+title = "CarPlay车载无法启动"
+detail = "修复上方问题后，重新启动CarPlay车载。"
+
+[main.no-phone]
+# No iPhone has paired yet.
+title = "尚未配对iPhone"
+detail = "点按*配对新iPhone*，然后按照此屏幕上的步骤操作。"
+
+[main.waiting]
+# iPhones have paired; none is connected.
+title = "正在等待你的iPhone"
+detail = "CarPlay车载会在已配对的iPhone靠近且已打开蓝牙和无线局域网时自动启动。最多可能需要半分钟。"
+# The same, when this device's Bluetooth does not work.
+no-bluetooth = "蓝牙无法使用，新iPhone无法配对。之前连接过的iPhone仍可通过无线局域网连接。"
+
+[main.pair-window.minutes]
+# Under "Pair a new iPhone": how long pairing stays open after it is pressed, {count}
+# minutes. "This car" is the device the receiver runs on; .tv says "this TV".
+car = { other = "点按后，新iPhone仅在{count}分钟内可以找到这辆车。" }
+tv = { other = "点按后，新iPhone仅在{count}分钟内可以找到这台电视。" }
+
+[main.pair-window.seconds]
+# The same, when the time is not whole minutes: {count} seconds.
+car = { other = "点按后，新iPhone仅在{count}秒内可以找到这辆车。" }
+tv = { other = "点按后，新iPhone仅在{count}秒内可以找到这台电视。" }
+
+[main.pairing]
+# The title while iPhones can pair: on first run, with no iPhone paired yet.
+title-first = "设置CarPlay车载"
+# The same, once an iPhone has paired before.
+title = "配对新iPhone"
+# Under the pairing steps: {name} is the name the iPhone lists under Available Cars.
+not-found = "没有看到“{name}”？"
+not-found-help = "让该页面保持打开几秒钟，或在*设置* > *蓝牙*中查找。"
+
+[main.ready]
+# The card beside the pairing steps, with the countdown.
+title = "可以配对"
+# {name}: the name iPhones list while they pair.
+timed = "倒计时结束前，附近的iPhone都可以找到“{name}”。"
+# The same on first run, when pairing stays open.
+untimed = "在有iPhone连接之前，附近的iPhone都可以找到“{name}”。"
+
+[main.code]
+# The title while the iPhone shows a pairing code.
+title = "核对代码"
+# Above the six-digit code.
+label = "配对代码"
+confirm = "确保你的iPhone显示相同的代码，然后在iPhone上轻点*配对*。"
+
+[main.code.confirm-here]
+# Android, where its own dialog asks to confirm the code on this device too.
+car = "请先在这辆车上轻点*配对*。然后确保你的iPhone显示相同的代码，并在iPhone上轻点*配对*。"
+tv = "请先在这台电视上轻点*配对*。然后确保你的iPhone显示相同的代码，并在iPhone上轻点*配对*。"
+
+[main.connecting]
+# The title while an iPhone that paired or was reached sets up CarPlay.
+title = "正在连接你的iPhone"
+# The same with the iPhone's name, {phone}.
+title-named = "正在连接{phone}"
+# Under the title when an iPhone that paired before connects again: it asks nothing, so
+# no pairing steps are shown.
+reconnecting = "iPhone正通过无线局域网设置CarPlay车载。就绪后，画面会显示在这里。"
+
+[main.paired]
+# The card beside the steps while the iPhone sets up CarPlay.
+title = "已配对"
+detail = "iPhone正在通过无线局域网设置CarPlay车载。就绪后会显示在此屏幕上。"
+
+[main.carplay]
+# CarPlay runs, and this screen was opened from CarPlay's dock. {phone}: the iPhone's name.
+title = "CarPlay车载正在运行"
+connected = "{phone}已连接。"
+disconnect-note = "“断开连接”会结束CarPlay车载，不会取消配对。"
+
+[main.carplay-starting]
+# CarPlay has started, and its picture has not arrived yet.
+title = "正在启动CarPlay车载"
+detail = "{phone}已连接。CarPlay车载稍后会显示在这里。"
+
+[main.phones]
+# The list of paired iPhones on the main page.
+title = "已配对的iPhone"
+none = "暂无。配对的iPhone会显示在此。"
+# Under the name of the iPhone CarPlay runs with.
+connected = "已连接"
+
+[guide]
+# The pairing steps, numbered 1 to 5. Write the iPhone's labels as iOS shows them in your
+# language (Settings, General, CarPlay, Available Cars, Pair, Connect to CarPlay, Connect).
+turn-on = "在iPhone上打开*蓝牙*和*无线局域网*。"
+open-settings = "前往*设置* > *通用* > *CarPlay车载*。"
+# {name}: the name the iPhone lists under Available Cars.
+tap-name = "在*可用的汽车*下轻点*“{name}”*。"
+check-code = "确认代码一致，然后轻点*配对*。"
+# After Pair, the iPhone shows a card titled Connect to CarPlay; its button Connect starts
+# CarPlay (iOS 26 and later).
+connect = "出现*连接CarPlay车载*时，轻点*连接*。"
+
+[settings]
+# The page title, and the button that opens the page.
+title = "设置"
+# Beside the page title once a change would restart Wi-Fi and Bluetooth.
+restart-note = "存储后会重新启动无线局域网和蓝牙。"
+# The same while CarPlay runs.
+restart-note-carplay = "存储后会重新启动无线局域网和蓝牙，CarPlay车载将断开连接。"
+
+[settings.name]
+# The receiver's name: the row, and the title of the page that edits it.
+title = "名称"
+# Under the field, when the name is empty or only spaces.
+empty = "请至少输入一个字母或数字。"
+# Under the field, when the name has more than {count} characters.
+too-many = { other = "最多只能使用{count}个字符。" }
+# Under the field, when the name has at most 32 characters but more than 32 bytes: letters
+# outside ASCII take two to four bytes each (Chinese and Japanese characters three).
+too-long = "名称太长：汉字、带重音的字母和符号各占两个或更多字符。"
+
+[settings.name.explanation]
+# Under the Name row.
+car = "iPhone上显示的这辆车的名称。"
+tv = "iPhone上显示的这台电视的名称。"
+
+[settings.name.help]
+# Under the field while the name is fine. {count}: the most characters it may have.
+car = { other = "iPhone会以此名称显示这辆车。最多{count}个字符。" }
+tv = { other = "iPhone会以此名称显示这台电视。最多{count}个字符。" }
+
+[settings.screen]
+# The size CarPlay draws its picture at: the row, and the title of its page.
+title = "屏幕尺寸"
+explanation = "CarPlay车载画面的大小。"
+# At the top of the Screen size page.
+page-explanation = "“自动”适合大多数屏幕。如需手动选择，请选取此屏幕的尺寸。"
+# The first choice: the receiver picks the size.
+automatic = "自动"
+# Under Automatic, before the receiver has picked a size.
+picks = "自动为你选取尺寸"
+# Under Automatic: the size the receiver picked, {width} by {height} pixels.
+size-now = "当前为{width} × {height}"
+# Under a size that is this screen's own, {width} by {height} pixels.
+size-this-screen = "{width} × {height} · 此屏幕"
+# The sizes by name, each with its pixels under it: 800 × 480, 1024 × 600, 1280 × 480,
+# 1280 × 720, 1920 × 720, 1920 × 1080, and any other.
+small = "小"
+medium = "中"
+wide = "宽屏"
+hd = "高清"
+extra-wide = "超宽屏"
+full-hd = "全高清"
+custom = "自定"
+
+[settings.platform]
+# The row that opens the platform's own page, on Android: what the device supports, and
+# the log.
+device-report = "设备报告"
+explanation = "此设备支持的功能，以及日志。"
+
+[settings.restart]
+# The row above Quit (settings.quit), on every device, also where Quit is not offered. It
+# stops the receiver and starts it again: on Linux the window closes and opens again; on
+# Android the app stays open. Then the receiver calls its paired iPhones again, so one that
+# was connected comes back with nothing to do on it.
+title = "重新启动"
+explanation = "停止CarPlay车载并重新启动。已连接的iPhone会自动重新连接。"
+
+[settings.quit]
+# The last row of Settings where the window has no other way to close. The explanation
+# holds on Linux, where the window closes, and on Android, where the app closes and
+# stays closed when the device restarts.
+title = "退出"
+explanation = "停止CarPlay车载，直到你再次启动它。"
+
+[phone]
+# The page of one paired iPhone, titled with its name. Beside the title while it runs
+# CarPlay.
+connected-now = "当前已连接"
+# Under the card. {address}: the iPhone's Bluetooth address (AA:BB:CC:DD:EE:FF).
+address = "蓝牙地址：{address}"
+# Asked before forgetting. {phone}: the iPhone's name.
+confirm = "要忽略{phone}吗？"
+
+[phone.forget]
+# The card's title.
+title = "忽略此iPhone"
+
+[phone.forget.explanation]
+# What Forget does. {receiver}: the receiver's name as the iPhone lists it in Settings >
+# General > CarPlay.
+car = "这辆车将不再与此iPhone配对。如需再次使用，请重新配对。另外，请在iPhone的*设置* > *通用* > *CarPlay车载*中移除“{receiver}”。"
+tv = "这台电视将不再与此iPhone配对。如需再次使用，请重新配对。另外，请在iPhone的*设置* > *通用* > *CarPlay车载*中移除“{receiver}”。"
+
+[phone.forget.explanation-connected]
+# The same, while the iPhone runs CarPlay.
+car = "CarPlay车载会先结束，然后这辆车将不再与此iPhone配对。如需再次使用，请重新配对。另外，请在iPhone的*设置* > *通用* > *CarPlay车载*中移除“{receiver}”。"
+tv = "CarPlay车载会先结束，然后这台电视将不再与此iPhone配对。如需再次使用，请重新配对。另外，请在iPhone的*设置* > *通用* > *CarPlay车载*中移除“{receiver}”。"
+
+[problems]
+# The page that lists every problem.
+title = "问题"
+# On the problem banner of the main page: how many more problems the list has.
+more = { other = "还有{count}个" }
+
+[keyboard]
+# Keys of the on-screen keyboard (its letters are the English QWERTY ones).
+shift = "Shift"
+delete = "删除"
+space = "空格"
+
+[settings.language]
+# The Language row of Settings, and the title of the page it opens.
+title = "语言"
+# Under the row's title.
+explanation = "这些界面使用的语言。"
+# The row's value with Automatic chosen: {language} is the system language's own name
+# (English, 简体中文, Français, ...).
+automatic-value = "自动（{language}）"
+# The first choice on the Language page: the system's language.
+automatic = "自动"
+
+[status]
+# The main status line while the receiver starts, restarts or stops: a few words, no full
+# stop.
+starting = "正在启动"
+restarting-wifi = "正在重新启动无线局域网"
+starting-own-wifi = "正在启动CarPlay车载的无线局域网"
+saving-settings = "正在存储你的设置"
+stopping = "正在停止"
+setup-done = "设置完成，正在重新启动"
+cannot-start-yet = "CarPlay车载暂时无法启动"
+fixing = "正在修复问题"
+# Android: the receiver is stopped, and the problem above it (android.finding.stopped) has
+# Fix to start it.
+not-running = "CarPlay车载未运行"
+
+# Problems the receiver finds on Linux. Each has a title of a few words, then a detail:
+# what the problem stops, and what to do. "Fix" and "Details" in a detail are the problem's
+# buttons: use the words of button.fix and button.details. A title or detail ending in
+# "-fix" is the one shown when the Fix button can fix the problem.
+
+# Problems that stop the receiver before it starts; only Quit is left.
+[finding.cannot-start.settings-file]
+title = "无法读取CarPlay车载的设置文件"
+detail = "“详细信息”中写有文件名和行号。也可以直接移除该文件，CarPlay车载没有它也能运行。"
+
+[finding.cannot-start.preview]
+# The page that shows the receiver's screen in a web browser (`carplay run --preview`).
+title = "预览页面无法启动"
+detail = "其他程序可能正在使用它的地址。原因见“详细信息”。"
+
+[finding.cannot-start.identity]
+# MFi: Apple's accessory authentication; the identity is its certificate and key.
+title = "无法载入CarPlay车载的MFi身份"
+detail = "iPhone需要它才能连接。“详细信息”中写明了失败的项目。"
+
+[finding.cannot-start.state]
+title = "CarPlay车载无法打开存储的数据"
+detail = "其中存有已配对的iPhone和无线局域网密码。“详细信息”中写有文件夹名称。"
+
+[finding.cannot-start.already-running]
+# Another copy of the receiver runs on this computer (as the same user).
+title = "CarPlay车载已在运行"
+detail = "这台电脑上已有另一个CarPlay车载在运行，一次只能运行一个。“详细信息”中有它的进程ID。"
+
+[finding.cannot-start.wifi-address]
+title = "无法读取无线局域网适配器的地址"
+detail = "CarPlay车载用它来命名自己的无线局域网。“详细信息”中写有适配器名称。"
+
+[finding.cannot-start.general]
+title = "CarPlay车载无法启动"
+detail = "原因见“详细信息”。"
+
+[finding.development-identity]
+title = "这是测试版本"
+detail = "iPhone不会连接到此版本。请安装CarPlay车载的完整版本。"
+
+[finding.settings-not-saved]
+title = "设置未存储"
+detail = "没有任何更改。原因见“详细信息”。"
+
+[finding.network-failed]
+title = "CarPlay车载的无线局域网未能启动"
+# With other problems on the list that keep it from starting.
+detail-blocked = "此处的其他问题修复后，它会自动启动。"
+detail-seconds = { other = "CarPlay车载将在{count}秒后重试。如果问题持续出现，原因见“详细信息”。" }
+detail-minutes = { other = "CarPlay车载将在{count}分钟后重试。如果问题持续出现，原因见“详细信息”。" }
+
+[finding.setup-in-terminal]
+title = "在终端中完成设置"
+detail = "此屏幕无法让你输入密码。请在终端中运行“详细信息”中的命令；命令完成后CarPlay车载会自动重新启动。"
+
+[finding.setup-failed]
+title = "设置未完成"
+detail = "点按“修复”以重试。"
+
+[finding.own-network-failed]
+title = "CarPlay车载正在使用这台电脑的网络"
+# {network}: the name of the Wi-Fi network this computer is on.
+detail-network = "CarPlay车载自己的网络未能启动。你的iPhone必须已连接到“{network}”，并且该网络必须允许设备互相访问。"
+detail = "CarPlay车载自己的网络未能启动。你的iPhone必须与这台电脑连接到同一网络，并且该网络必须允许设备互相访问。"
+
+[finding.bluetooth-unavailable]
+title = "蓝牙无法使用"
+detail = "新iPhone无法配对。之前连接过的iPhone仍可通过无线局域网连接。"
+
+[finding.shared-network-no-connection]
+title = "你的iPhone未能连接"
+detail = "它必须与这台电脑连接到同一无线局域网，并且该网络必须允许设备互相访问。"
+# This computer was not connected to its network when the iPhone was sent there.
+detail-away = "这台电脑目前未连接到它的网络。重新连接后，会再次引导你的iPhone连接到该网络。"
+# This computer's address on its network changed after the iPhone was sent to the old one.
+detail-readdressed = "你的iPhone连接期间，这台电脑在网络上的地址发生了变化。你的iPhone下次连接时，会被引导至新地址。"
+
+[finding.shared-network-not-shared]
+# On a network this computer shares with the iPhone: the iPhone was asked which Wi-Fi network
+# to join and named none (its user declined, or did not answer in time). *Bluetooth* is the
+# iPhone's setting of that name; turning it off and on again connects anew, and the new
+# connection asks again.
+title = "你的iPhone未共享其无线局域网"
+detail = "这台电脑不知道你的iPhone应加入哪个无线局域网。要让iPhone再次询问，请在iPhone上关闭*蓝牙*，然后重新打开。如果你的iPhone请求共享其无线局域网，请允许。也可以在CarPlay车载的设置文件中指定该网络；方法见“详细信息”。"
+# The same, but the iPhone named its network, and CarPlay can't use that one (an open
+# network, say). Details says why in English.
+title-unusable = "CarPlay车载无法使用iPhone共享的无线局域网"
+# {network}: the name of the Wi-Fi network the iPhone named.
+detail-unusable = "你的iPhone共享了“{network}”，但CarPlay车载无法通过该网络工作。“详细信息”中说明了原因和需要更改的内容。"
+
+# Problems `carplay check` finds, in plain words.
+[finding.restart]
+title-again = "CarPlay车载仍无法使用其权限"
+detail-again = "设置后它已重新启动，但它所在的运行环境不让它使用这些权限。这可能是沙盒、调试器或容器。请在该环境之外打开CarPlay车载。“详细信息”中列出了可能的原因。"
+title = "重新启动CarPlay车载以完成设置"
+detail = "设置已完成。请关闭CarPlay车载，然后重新打开即可使用。"
+
+[finding.needs-setup]
+title = "CarPlay车载需要进行一次性设置"
+detail = "它需要权限才能运行自己的无线局域网。请点按“修复”，然后输入这台电脑的密码。"
+
+[finding.group]
+title = "需要完成设置"
+detail = "此用户尚无权运行CarPlay车载的无线局域网。点按“修复”以允许。"
+
+[finding.nosuid]
+title = "CarPlay车载无法在此文件夹中获得权限"
+detail = "它所在的磁盘不允许这些权限。请将CarPlay车载移到其他文件夹（例如你的主文件夹），然后从那里打开。原因见“详细信息”。"
+
+[finding.permissions-shared]
+title = "设置尚未完成"
+detail-fix = "CarPlay车载可以使用，但无法为iPhone打开这台电脑的防火墙，也无法通过蓝牙显示为汽车。点按“修复”以完成设置。"
+detail = "CarPlay车载可以使用，但无法为iPhone打开这台电脑的防火墙，也无法通过蓝牙显示为汽车。请关闭CarPlay车载并重新打开，以完成设置。"
+
+[finding.identity]
+title = "此CarPlay车载副本无法验证身份"
+detail = "无法验证身份时，iPhone不会连接。原因见“详细信息”。"
+
+[finding.key-file-mode]
+title = "私钥文件未受保护"
+detail = "这台电脑上的其他用户可以读取它。“详细信息”中有修复它的命令。"
+
+[finding.state]
+title = "无法读取存储的配对信息"
+detail = "在能读取之前，CarPlay车载无法启动。原因见“详细信息”。"
+
+[finding.wifi]
+title = "没有可用的无线局域网适配器"
+detail = "CarPlay车载需要能运行自己网络的无线局域网适配器。请插入一个；CarPlay车载每隔几秒会重新检查。“详细信息”中写明了缺少什么。"
+
+[finding.ap-program]
+title = "缺少一个无线局域网组件"
+detail = "CarPlay车载需要它来运行自己的无线局域网。“详细信息”中有安装方法。"
+
+[finding.rfkill-wifi]
+title-fix = "无线局域网已关闭"
+detail-fix = "CarPlay车载需要无线局域网。点按“修复”将其打开。"
+title = "无线局域网已被开关关闭"
+detail = "CarPlay车载需要无线局域网。请使用这台电脑的无线开关或按键将其打开。"
+
+[finding.network-fallback]
+title = "CarPlay车载正在使用这台电脑的网络"
+detail = "你的iPhone必须连接到同一网络，并且该网络必须允许设备互相访问。CarPlay车载无法运行自己网络的原因见“详细信息”。"
+
+[finding.shared-network]
+title = "无法使用这台电脑的网络"
+detail = "CarPlay车载需要设有密码、且设备之间可以互相访问的无线局域网。“详细信息”中写明了缺少什么。"
+
+[finding.networkmanager]
+title = "CarPlay车载暂时无法使用无线局域网"
+detail = "这台电脑的网络管理器尚未将其交给CarPlay车载。点按“修复”以允许。"
+
+[finding.networkmanager-udev]
+title = "无线局域网可能会被收回"
+detail = "这台电脑的网络管理器可能会接管CarPlay车载的无线局域网。点按“修复”以防止这种情况。"
+
+[finding.firewalld]
+title = "防火墙可能会阻止iPhone"
+detail = "点按“修复”，让iPhone可以通过这台电脑的防火墙。"
+
+[finding.nftables]
+title = "这台电脑的防火墙规则可能会阻止iPhone"
+detail = "CarPlay车载无法自行更改这些规则。“详细信息”中写明了它们需要允许什么。"
+
+[finding.xtables-lock]
+title = "无法为iPhone打开防火墙"
+detail = "点按“修复”以允许。"
+
+[finding.rfkill-bluetooth]
+title-fix = "蓝牙已关闭"
+detail-fix = "新iPhone无法配对。点按“修复”将其打开。"
+title = "蓝牙已被开关关闭"
+detail = "新iPhone无法配对。请使用这台电脑的无线开关或按键将其打开。"
+
+[finding.bluetooth-adapter]
+title = "未找到蓝牙适配器"
+detail = "没有蓝牙适配器，新iPhone无法配对。之前连接过的iPhone仍可通过无线局域网连接。"
+
+[finding.bluetoothd]
+title-fix = "蓝牙未运行"
+detail-fix = "新iPhone无法配对。点按“修复”将其启动。"
+title = "缺少蓝牙软件"
+detail = "新iPhone无法配对。“详细信息”中有安装方法。"
+
+[finding.btmgmt]
+title = "缺少一个蓝牙工具"
+detail = "没有它，iPhone的蓝牙列表中不会为此设备显示汽车图标。“详细信息”中有安装方法。"
+
+[finding.console-access]
+title = "无法访问屏幕和触控"
+detail-fix = "CarPlay车载需要它才能在没有桌面的情况下显示画面。点按“修复”，然后注销并重新登录。"
+detail = "已获得访问权限。请注销并重新登录以使用。"
+
+[finding.audio-root]
+title = "声音可能会从错误的位置播放"
+detail = "CarPlay车载正以管理员身份运行。设置完成后，请以你自己的用户身份运行。"
+
+# Problems the Android app finds (a head unit, a phone or tablet standing in for one, or a
+# TV), shown on the same screen as the problems above, with the same buttons: "Fix" and
+# "Details" are button.fix and button.details. *Allow* and *Allow all the time* are the
+# buttons of Android's own permission dialog, and "Nearby devices", "Location" and "display
+# over other apps" Android's names for its permissions: write them as Android shows them in
+# your language. *Settings*, *Bluetooth*, *Wi-Fi* and *Forget This Device* are the iPhone's.
+[android.finding.stopped]
+# The receiver is not running; Fix starts it.
+title = "CarPlay车载未运行"
+# It stopped for an error (under Details).
+detail-error = "它因出现问题而停止。点按“修复”以重新启动。"
+# It was stopped, or has not started yet.
+detail = "点按“修复”将其启动。"
+
+[android.finding.test-build]
+# A build with the development identity, which iPhones refuse. MFi: Apple's accessory
+# authentication; the identity is its certificate and key.
+title = "此版本无法连接iPhone"
+detail = "它在构建时未使用经授权的MFi身份，iPhone会拒绝它所用的替代身份。"
+
+[android.finding.no-bluetooth]
+title = "此设备没有蓝牙"
+detail = "新iPhone无法配对。之前连接过的iPhone仍可通过无线局域网连接。"
+
+[android.finding.nearby]
+# Android's "Nearby devices" permission (Bluetooth and Wi-Fi Direct) is not granted.
+title = "“附近的设备”权限已关闭"
+detail = "没有此权限，你的iPhone无法配对或连接。点按“修复”，然后选择*允许*。"
+
+[android.finding.bluetooth-off]
+title = "蓝牙已关闭"
+detail = "你的iPhone需要蓝牙来配对和启动CarPlay车载。点按“修复”将其打开。"
+
+[android.finding.pair-again]
+# A paired iPhone lost its pairing (it was forgotten on the iPhone), so this device stopped
+# calling it. {phone}: the iPhone's name.
+title = "“{phone}”需要重新配对"
+# The same for {count} iPhones (2 or more).
+title-count = { other = "{count}台iPhone需要重新配对" }
+
+[android.finding.pair-again.detail]
+# Under either title: {count} (not shown) is how many iPhones need to pair again and picks
+# the form. *Pair a new iPhone* is this screen's button (button.pair): use its words.
+car = { other = "iPhone上已没有与这辆车的配对信息，因此这辆车不再尝试连接。点按*配对新iPhone*以重新配对。" }
+tv = { other = "iPhone上已没有与这台电视的配对信息，因此这台电视不再尝试连接。点按*配对新iPhone*以重新配对。" }
+
+[android.finding.pairing-failed]
+# Pairing a new iPhone ended without a pairing. {phone}: the iPhone's name.
+title-named = "未能与“{phone}”完成配对"
+# The same when the iPhone's name is not known.
+title = "未能与你的iPhone完成配对"
+
+[android.finding.pairing-failed.detail]
+# {name}: what the iPhone lists this device as under Settings > Bluetooth. "The info button"
+# is the round (i) beside it; *Forget This Device* is the iPhone's button on that page, and
+# the last *Pair* the button of Android's pairing dialog on this device.
+car = "在iPhone上前往*设置* > *蓝牙*，如果列表中有“{name}”，请轻点它旁边的“资料”按钮，再轻点*忽略此设备*。之后重新配对，出现代码时，请先在这辆车上轻点*配对*。"
+tv = "在iPhone上前往*设置* > *蓝牙*，如果列表中有“{name}”，请轻点它旁边的“资料”按钮，再轻点*忽略此设备*。之后重新配对，出现代码时，请先在这台电视上轻点*配对*。"
+
+[android.finding.location]
+# Android's location permission is not granted.
+title = "“位置信息”权限已关闭"
+# On a TV, which sends the iPhone to the home network: Android shows that network's name
+# only to apps with location access.
+detail-home-network = "Android只在获得此权限后才会显示家庭网络的名称。点按“修复”，然后允许访问位置信息。"
+# Elsewhere: Android 10 to 12 create the receiver's own Wi-Fi network only with it.
+detail-own-network = "Android只在获得此权限后才允许此设备创建自己的无线局域网。点按“修复”，然后允许访问位置信息。"
+
+[android.finding.location-off]
+# Android's location setting (the switch, not the permission) is off.
+title = "位置信息已关闭"
+detail = "Android只在位置信息开启时才允许此设备创建自己的无线局域网。点按“修复”将其打开。"
+
+[android.finding.background-location]
+# Android 10 to 12: started at power-on, the receiver needs location access "all the time".
+title = "CarPlay车载无法在开机时启动无线局域网"
+detail = "Android 10至12要求始终允许访问位置信息才能这样做。点按“修复”，然后选择*始终允许*。"
+
+[android.finding.wifi]
+title = "CarPlay车载的无线局域网未能启动"
+detail = "你的iPhone需要它来显示CarPlay车载。点按“修复”以重试。"
+
+[android.finding.bonjour]
+# Announcing the receiver on Wi-Fi (Bonjour) failed.
+title = "iPhone无法在无线局域网上找到CarPlay车载"
+detail = "已配对的iPhone可能无法自动重新连接。点按“修复”以重试。"
+
+[android.finding.network]
+# On a home network this device shares with the iPhone: the iPhone was sent to it and did
+# not connect over it.
+title = "你的iPhone未加入该网络"
+# {network}: that network's name.
+detail-network = "它也必须连接到“{network}”。访客网络和阻止设备互相访问的路由器不可用。"
+
+[android.finding.network.detail]
+# The same when the network's name is not known.
+car = "它也必须连接到这辆车所在的网络。访客网络和阻止设备互相访问的路由器不可用。"
+tv = "它也必须连接到这台电视所在的网络。访客网络和阻止设备互相访问的路由器不可用。"
+
+[android.finding.shared-network-not-shared.detail]
+# On a home network this device shares with the iPhone: the iPhone was asked which Wi-Fi
+# network to join and named none, and Android does not show this device's (on Ethernet, or
+# without location access). Under finding.shared-network-not-shared.title. *Bluetooth* is the
+# iPhone's setting; turning it off and on again connects anew, and the new connection asks
+# again. The app then also asks for the network's name in a dialog of its own
+# (android.home-network).
+car = "这辆车不知道你的iPhone应加入哪个无线局域网。要让iPhone再次询问，请在iPhone上关闭*蓝牙*，然后重新打开。如果你的iPhone请求共享其无线局域网，请允许。也可以在这辆车询问时输入该网络的名称。"
+tv = "这台电视不知道你的iPhone应加入哪个无线局域网。要让iPhone再次询问，请在iPhone上关闭*蓝牙*，然后重新打开。如果你的iPhone请求共享其无线局域网，请允许。也可以在这台电视询问时输入该网络的名称。"
+
+[android.finding.phone-wifi]
+# On a home network: the iPhone asks its user whether to share the Wi-Fi network (iOS's
+# own prompt, whose button is *Allow*).
+title = "你的iPhone请求共享无线局域网"
+
+[android.finding.phone-wifi.detail]
+car = "请在iPhone上轻点*允许*，让它把网络密码告诉这辆车。"
+tv = "请在iPhone上轻点*允许*，让它把网络密码告诉这台电视。"
+
+[android.finding.wifi-join]
+# {network}: the name of this device's own Wi-Fi network; {password}: its password.
+detail = "在iPhone上前往*设置* > *无线局域网*，然后轻点“{network}”。密码是{password}。"
+
+[android.finding.wifi-join.title]
+# The iPhone was sent to this device's own Wi-Fi network 30 seconds ago and has not joined.
+car = "你的iPhone尚未加入这辆车的无线局域网"
+tv = "你的iPhone尚未加入这台电视的无线局域网"
+
+[android.finding.notifications]
+title = "通知已关闭"
+detail = "打开其他应用时，你将看不到CarPlay车载何时就绪。点按“修复”，然后选择*允许*。"
+
+[android.finding.microphone]
+title = "麦克风已关闭"
+detail = "Siri和通话对方都听不到你的声音。点按“修复”，然后允许访问麦克风。"
+
+[android.finding.overlay]
+# Android's "display over other apps" permission is not granted.
+title = "CarPlay车载无法自动打开"
+detail = "请开启“允许显示在其他应用的上层”，以便你的iPhone连接时CarPlay车载自动出现。点按“修复”。"
+
+# The Android app's notification while CarPlay runs (a title, a line under it, its buttons),
+# and the alerts that bring CarPlay forward. Android shows them in plain text: no semibold.
+[android.notification]
+# The names of the two kinds of notification, in Android's settings for the app.
+channel = "接收器"
+channel-alerts = "连接提醒"
+# The notification's button: stops CarPlay until the app is opened again.
+stop = "停止"
+# Under status.starting.
+starting = "正在设置无线局域网和蓝牙"
+# The title while the receiver is stopped; the reason, in English, may follow under it.
+stopped = "已停止"
+# A new iPhone pairs: the title, and the line under it with the six-digit {code}.
+pairing = "正在配对"
+confirm-code = "在iPhone上确认代码{code}"
+# CarPlay runs with {phone}, the iPhone's name: the title, and the line under it.
+connected = "已连接到{phone}"
+running = "CarPlay车载正在运行"
+# The line under it while the user went to Android from CarPlay's dock.
+showing-android = "正在显示Android，CarPlay车载在后台运行"
+# The iPhone sets up CarPlay over Wi-Fi: the title, with {phone}.
+connecting = "正在连接{phone}"
+# Under it, on a home network named {network}.
+joining-network = "iPhone正在通过“{network}”连接"
+# The iPhone first talks to this device over Bluetooth: the title with {phone}, and the line
+# under it.
+talking = "正在与{phone}通信"
+bluetooth = "正在通过蓝牙设置"
+# No iPhone is connected. "Pair a new iPhone" is the home screen's button (button.pair).
+waiting = "正在等待iPhone"
+waiting-detail = "配对新iPhone，或等待已配对的iPhone"
+# Alerts, when CarPlay cannot come forward by itself: tapping one shows it.
+ready = "CarPlay车载已就绪。点按即可显示。"
+screen-back = "iPhone已收回屏幕。点按即可显示CarPlay车载。"
+
+[android.notification.joining]
+# Under android.notification.connecting: the iPhone joins this device's own Wi-Fi network.
+car = "iPhone正在加入这辆车的无线局域网"
+tv = "iPhone正在加入这台电视的无线局域网"
+
+# The Android app's own pages, opened from Settings > Device report: what this device
+# supports, and the log. Their titles, buttons and notes are translated; the report and the
+# log themselves stay in English, so they read the same whoever sends them.
+[android.report]
+# At the top of the Device report (settings.platform.device-report). "Save" is button.save.
+explanation = "此设备能为CarPlay车载提供的功能。“存储”会将其写入应用存储空间中的文本文件，并写入日志。"
+# After Save: {path}, the file it wrote.
+saved = "已存储到{path}"
+# After Save failed: {reason}, in English.
+not-saved = "未存储：{reason}"
+# A button that makes the receiver's own kind of network (a Wi-Fi Direct group) and reports
+# how it went; the second while it runs.
+test-wifi-direct = "测试WLAN直连"
+testing-wifi-direct = "正在测试WLAN直连"
+# Under that button while CarPlay is stopped.
+test-explanation = "按CarPlay车载的做法，先在5 GHz、再在任意频段创建WLAN直连群组，然后将其移除。"
+# The same while CarPlay runs, when the button is off.
+test-when-stopped = "仅在CarPlay车载停止时可用：它会创建并移除群组。"
+
+[android.log]
+# The log page's title, and the Device report's button that opens it.
+title = "日志"
+# What the connected iPhone reports about itself: that page's title, and the Log page's
+# button that opens it.
+phone-reports = "iPhone报告"
+# Empties the log.
+clear = "清除"
+empty = "尚无日志。"
+no-phone = "未连接iPhone。"
+
+# The dialog that asks for the home Wi-Fi network when the iPhone did not share it (a TV, or a
+# device on the home network): its name where Android hides it, and its password, which
+# Android never gives apps.
+[android.home-network]
+# The title when the name is asked for.
+title = "家庭无线局域网"
+# The title when only the password is: {network}, the network's name.
+password-title-named = "“{network}”的密码"
+# The same when the name is not known.
+password-title = "家庭无线局域网的密码"
+name-ethernet = "此设备使用的是以太网，因此本应用无法看到你的无线局域网名称。请按iPhone上显示的名称输入。"
+name-hidden = "Android不向本应用显示你的无线局域网名称。请按iPhone上显示的名称输入。"
+# The labels of the two fields.
+name-label = "网络名称"
+password-label = "密码"
+# {network}: the network's name.
+password-named = "iPhone可能需要“{network}”的密码才能启动CarPlay车载。iPhone未共享该密码，而Android不允许应用读取它。"
+password = "iPhone可能需要家庭无线局域网的密码才能启动CarPlay车载。iPhone未共享该密码，而Android不允许应用读取它。"
+# Goes on without the password; the other button is button.save.
+skip = "跳过"
+
+# Short messages Android shows over the screen for a few seconds.
+[android.toast]
+# "Pair a new iPhone" could not open Android's dialog that makes this device visible over
+# Bluetooth.
+not-visible = "Android无法让其他设备检测到此设备。请在Android的蓝牙设置中配对iPhone。"
+# Fix could not open Android's page for "display over other apps".
+no-permission-screen = "此设备没有该权限的设置页面"

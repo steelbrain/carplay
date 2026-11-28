@@ -1,0 +1,302 @@
+# Builds the release files for all three platforms and publishes them as a GitHub release:
+# the Android app's APK (Android and Android TV) and the Linux single-file binaries for
+# x86_64 and aarch64.
+#
+# - A pushed tag v*: embeds the MFi identity, and signs the APK with the release key, both
+#   from the repository's secrets, then creates the release for the tag with every file and
+#   its SHA-256. Without the secrets a job fails; it never falls back to the development
+#   identity or the debug key.
+# - Run by hand (workflow_dispatch): a dry run of the same builds with the public development
+#   identity and a debug key made on the runner, uploaded as workflow artifacts for three
+#   days. It reads no secrets and creates no release.
+#
+# The APK and the Linux binaries of a release contain the MFi private key: anyone who can
+# read this repository can download them. See docs/ci.md.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  # Keep in step with ci.yml.
+  RUST_VERSION: 1.100.0
+  CARGO_NDK_VERSION: 4.1.2
+  RELEASE: ${{ github.event_name == 'push' }}
+  # carplay-<tag>, or carplay-dryrun-<commit>: the start of every file's and artifact's name.
+  NAME: ${{ github.event_name == 'push' && format('carplay-{0}', github.ref_name) || format('carplay-dryrun-{0}', github.sha) }}
+
+jobs:
+  # No caches in either build: a release builds from scratch, and nothing of it (the programs
+  # carry the private key) is stored in the Actions cache.
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: The version
+        if: env.RELEASE == 'true'
+        run: |
+          version=$(sed -n 's/^ *versionName = "\(.*\)"$/\1/p' android/app/build.gradle.kts)
+          if [[ $GITHUB_REF_NAME != "v$version" ]]; then
+            echo "::warning::The tag is $GITHUB_REF_NAME but the app's versionName is $version (android/app/build.gradle.kts)."
+          fi
+
+      - name: The release secrets are set
+        if: env.RELEASE == 'true'
+        env:
+          MFI_CERTIFICATE_P7B: ${{ secrets.MFI_CERTIFICATE_P7B }}
+          MFI_IDENTITY_PK8: ${{ secrets.MFI_IDENTITY_PK8 }}
+          ANDROID_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: >-
+          .github/scripts/require-secrets.sh MFI_CERTIFICATE_P7B MFI_IDENTITY_PK8
+          ANDROID_KEYSTORE ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD
+
+      - uses: gradle/actions/wrapper-validation@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+
+      - uses: ./.github/actions/android-tools
+        with:
+          rust-version: ${{ env.RUST_VERSION }}
+
+      - name: cargo-ndk
+        run: cargo install --locked cargo-ndk --version "$CARGO_NDK_VERSION"
+
+      # carplay-mfi's build script embeds $CARPLAY_EMBED_IDENTITY_DIR.
+      - name: The MFi identity
+        if: env.RELEASE == 'true'
+        env:
+          MFI_CERTIFICATE_P7B: ${{ secrets.MFI_CERTIFICATE_P7B }}
+          MFI_IDENTITY_PK8: ${{ secrets.MFI_IDENTITY_PK8 }}
+        run: |
+          .github/scripts/decode-identity.sh "$RUNNER_TEMP/identity"
+          echo "CARPLAY_EMBED_IDENTITY_DIR=$RUNNER_TEMP/identity" >> "$GITHUB_ENV"
+
+      - name: The development identity (dry run)
+        if: env.RELEASE != 'true'
+        run: echo "CARPLAY_EMBED_IDENTITY_DIR=$GITHUB_WORKSPACE/identities/dev-identity" >> "$GITHUB_ENV"
+
+      # android/app/build.gradle.kts signs the release build with the key the
+      # CARPLAY_SIGNING_* variables name, else with the debug key.
+      - name: The release key
+        if: env.RELEASE == 'true'
+        env:
+          ANDROID_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE }}
+          CARPLAY_SIGNING_STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          CARPLAY_SIGNING_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          umask 077
+          dir="$RUNNER_TEMP/signing"
+          mkdir -p "$dir"
+          printf '%s' "$ANDROID_KEYSTORE" | base64 -d > "$dir/release.keystore" 2> /dev/null || {
+            echo "::error::ANDROID_KEYSTORE is not base64. See docs/ci.md."
+            exit 1
+          }
+          if ! keytool -exportcert -keystore "$dir/release.keystore" \
+              -storepass:env CARPLAY_SIGNING_STORE_PASSWORD -alias "$CARPLAY_SIGNING_KEY_ALIAS" \
+              -file "$dir/certificate.der" > "$dir/keytool.log" 2>&1; then
+            echo "::error::keytool could not read the key ANDROID_KEY_ALIAS names from ANDROID_KEYSTORE with ANDROID_KEYSTORE_PASSWORD ($(grep -m1 'error' "$dir/keytool.log")). See docs/ci.md."
+            exit 1
+          fi
+          echo "SIGNER_SHA256=$(sha256sum < "$dir/certificate.der" | cut -d' ' -f1)" >> "$GITHUB_ENV"
+          echo "CARPLAY_SIGNING_STORE_FILE=$dir/release.keystore" >> "$GITHUB_ENV"
+
+      - name: assembleRelease
+        working-directory: android
+        env:
+          CARPLAY_SIGNING_STORE_PASSWORD: ${{ github.event_name == 'push' && secrets.ANDROID_KEYSTORE_PASSWORD || '' }}
+          CARPLAY_SIGNING_KEY_ALIAS: ${{ github.event_name == 'push' && secrets.ANDROID_KEY_ALIAS || '' }}
+          CARPLAY_SIGNING_KEY_PASSWORD: ${{ github.event_name == 'push' && secrets.ANDROID_KEY_PASSWORD || '' }}
+        run: ./gradlew assembleRelease --no-daemon --stacktrace
+
+      - name: The APK embeds the right identity
+        run: |
+          apk=android/app/build/outputs/apk/release/app-release.apk
+          if [[ $RELEASE == true ]]; then
+            python3 -I .github/scripts/check-identity.py --supplied "$CARPLAY_EMBED_IDENTITY_DIR" "$apk"
+          else
+            python3 -I .github/scripts/check-identity.py --development "$apk"
+          fi
+
+      - name: The APK is signed with the right key
+        run: |
+          set -o pipefail
+          apk=android/app/build/outputs/apk/release/app-release.apk
+          apksigner=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
+          "$apksigner" verify --print-certs "$apk" | tee "$RUNNER_TEMP/signers.txt"
+          if [[ $RELEASE == true ]]; then
+            # apksigner names the signer "Signer #1" when the APK has a v1 signature and by
+            # scheme ("V2 Signer:", "V3 Signer:") when it has none, as here (minSdk 29).
+            # Every signer it lists must be the keystore's certificate.
+            digests=$(sed -n 's/^.*[Ss]igner.* certificate SHA-256 digest: \([0-9a-f]\{64\}\)$/\1/p' \
+              "$RUNNER_TEMP/signers.txt" | sort -u)
+            if [[ $digests != "$SIGNER_SHA256" ]]; then
+              echo "::error::The APK is not signed with the key in ANDROID_KEYSTORE (its signers: ${digests:-none})."
+              exit 1
+            fi
+          fi
+
+      - name: Remove the identity and the key
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/identity" "$RUNNER_TEMP/signing"
+
+      - name: carplay-<tag>.apk and its SHA-256
+        run: |
+          mkdir release
+          cp android/app/build/outputs/apk/release/app-release.apk "release/$NAME.apk"
+          (cd release && sha256sum "$NAME.apk" > "$NAME.apk.sha256" && cat "$NAME.apk.sha256")
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ env.NAME }}-android
+          path: release/
+          if-no-files-found: error
+          # For a release, only until the publish job has attached it.
+          retention-days: ${{ github.event_name == 'push' && 1 || 3 }}
+
+  # packaging/build-release.sh: the Debian 11 build image (static FFmpeg, libopus and SDL for
+  # both architectures), then a fat-LTO build for x86_64 and a cross build for aarch64, on two
+  # cores.
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: The release secrets are set
+        if: env.RELEASE == 'true'
+        env:
+          MFI_CERTIFICATE_P7B: ${{ secrets.MFI_CERTIFICATE_P7B }}
+          MFI_IDENTITY_PK8: ${{ secrets.MFI_IDENTITY_PK8 }}
+        run: .github/scripts/require-secrets.sh MFI_CERTIFICATE_P7B MFI_IDENTITY_PK8
+
+      # build-release.sh mounts $CARPLAY_EMBED_IDENTITY_DIR read-only into the container.
+      - name: The MFi identity
+        if: env.RELEASE == 'true'
+        env:
+          MFI_CERTIFICATE_P7B: ${{ secrets.MFI_CERTIFICATE_P7B }}
+          MFI_IDENTITY_PK8: ${{ secrets.MFI_IDENTITY_PK8 }}
+        run: |
+          .github/scripts/decode-identity.sh "$RUNNER_TEMP/identity"
+          echo "CARPLAY_EMBED_IDENTITY_DIR=$RUNNER_TEMP/identity" >> "$GITHUB_ENV"
+
+      - name: The development identity (dry run)
+        if: env.RELEASE != 'true'
+        run: echo "CARPLAY_EMBED_IDENTITY_DIR=$GITHUB_WORKSPACE/identities/dev-identity" >> "$GITHUB_ENV"
+
+      # Rootless podman, as the script expects, when it runs here with a range of subordinate
+      # user IDs (the image's packages own files as other users); otherwise Docker, whose
+      # root-owned output is handed back below.
+      - name: Container engine
+        run: |
+          if podman info > /dev/null 2>&1 &&
+              (( $(podman unshare cat /proc/self/uid_map | awk '{n += $3} END {print n + 0}') > 65536 )); then
+            engine=podman
+          else
+            engine=docker
+          fi
+          echo "CONTAINER_ENGINE=$engine" >> "$GITHUB_ENV"
+          echo "Using $engine"
+          "$engine" --version
+
+      - name: packaging/build-release.sh x86_64 aarch64
+        run: packaging/build-release.sh x86_64 aarch64
+
+      - name: Own the output (Docker)
+        if: env.CONTAINER_ENGINE == 'docker'
+        run: sudo chown -R "$(id -u):$(id -g)" dist target
+
+      - name: The binaries embed the right identity
+        run: |
+          (cd dist && sha256sum -c carplay-x86_64.sha256 carplay-aarch64.sha256)
+          for arch in 'x86_64 x86-64' 'aarch64 ARM aarch64'; do
+            if ! file "dist/carplay-${arch%% *}" | grep -q "ELF 64-bit LSB .*, ${arch#* },"; then
+              echo "::error::dist/carplay-${arch%% *} is not a 64-bit ${arch#* } ELF: $(file -b "dist/carplay-${arch%% *}")"
+              exit 1
+            fi
+          done
+          if [[ $RELEASE == true ]]; then
+            python3 -I .github/scripts/check-identity.py --supplied "$CARPLAY_EMBED_IDENTITY_DIR" \
+              dist/carplay-x86_64 dist/carplay-aarch64
+          else
+            python3 -I .github/scripts/check-identity.py --development \
+              dist/carplay-x86_64 dist/carplay-aarch64
+          fi
+
+      - name: Remove the identity
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/identity"
+
+      # The binaries, their SHA-256, the notices, and the FFmpeg and libopus source with
+      # FFmpeg's configure logs, which the notices point to: LGPL-2.1 asks for FFmpeg's source
+      # next to a binary linked with it (its section 6). Not the
+      # .debug files.
+      - name: The release files
+        run: .github/scripts/collect-linux.sh dist release "$NAME"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ env.NAME }}-linux
+          path: release/
+          if-no-files-found: error
+          retention-days: ${{ github.event_name == 'push' && 1 || 3 }}
+
+  publish:
+    needs: [android, linux]
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ env.NAME }}-android
+          path: release
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ env.NAME }}-linux
+          path: release
+
+      - name: GitHub release
+        working-directory: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          sha256sum -c ./*.sha256
+          files=(*)
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            # A re-run: replace the files.
+            gh release upload "$TAG" "${files[@]}" --clobber
+          else
+            notes=$(cat <<EOF
+          - \`$NAME.apk\`: the app for Android and Android TV (arm64-v8a, armeabi-v7a, x86_64).
+          - \`$NAME-linux-x86_64\` and \`$NAME-linux-aarch64\`: the Linux receiver, one file per architecture, for Linux with glibc 2.31 or later.
+          - \`NOTICES-<arch>.txt\`: the licences of what each Linux binary has built in. The \`ffmpeg-*\` and \`opus-*\` files are the source of the FFmpeg and libopus in them, with FFmpeg's configure logs.
+          - \`.sha256\`: the SHA-256 of the file named.
+
+          The APK and both Linux binaries contain the MFi identity's private key: do not pass them on.
+
+          Built from $GITHUB_SHA by $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID.
+          EOF
+            )
+            gh release create "$TAG" "${files[@]}" --verify-tag --title "$TAG" --notes "$notes"
+          fi

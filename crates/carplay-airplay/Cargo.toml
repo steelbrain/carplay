@@ -1,0 +1,30 @@
+[package]
+name = "carplay-airplay"
+description = "CarPlay session server: AirPlay-derived control protocol, stream setup, screen/audio/HID channels."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+bytes.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+tokio.workspace = true
+plist.workspace = true
+serde.workspace = true
+rand_core.workspace = true
+zeroize.workspace = true
+socket2 = { version = "0.6", features = ["all"] }
+carplay-hap.workspace = true
+carplay-mfi.workspace = true
+
+[dev-dependencies]
+carplay-mfi = { workspace = true, features = ["testing"] }
+ed25519-dalek.workspace = true
+hex.workspace = true
+tracing-subscriber.workspace = true
+
+[lints]
+workspace = true

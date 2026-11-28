@@ -1,0 +1,42 @@
+name: Android build tools
+description: >-
+  JDK 21, the Android SDK platform and NDK the app builds with, and Rust with the three
+  Android targets. cargo-ndk is installed by the caller, after its Rust cache is restored.
+inputs:
+  rust-version:
+    description: The Rust toolchain to install and make the default.
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+      with:
+        distribution: temurin
+        java-version: '21'
+
+    # The runner image has the SDK in $ANDROID_HOME. compileSdk and the NDK version are the
+    # ones in android/app/build.gradle.kts; the Android Gradle plugin fetches the build
+    # tools it wants itself.
+    - name: Android SDK platform and NDK
+      shell: bash
+      run: |
+        ndk=$(sed -n 's/^val ndkVersionUsed = "\(.*\)"$/\1/p' android/app/build.gradle.kts)
+        compile_sdk=$(sed -n 's/^ *compileSdk = \([0-9]*\)$/\1/p' android/app/build.gradle.kts)
+        if [[ -z $ndk || -z $compile_sdk ]]; then
+          echo "::error::Could not read ndkVersionUsed or compileSdk from android/app/build.gradle.kts"
+          exit 1
+        fi
+        sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+        yes | "$sdkmanager" --licenses > /dev/null || true
+        "$sdkmanager" --install "platforms;android-$compile_sdk.0" "ndk;$ndk" > /dev/null
+        echo "Installed platforms;android-$compile_sdk.0 and ndk;$ndk"
+
+    - name: Rust with the Android targets
+      shell: bash
+      env:
+        RUST_VERSION: ${{ inputs.rust-version }}
+      run: |
+        rustup toolchain install "$RUST_VERSION" --profile minimal \
+          --target aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android
+        rustup default "$RUST_VERSION"
+        rustc --version

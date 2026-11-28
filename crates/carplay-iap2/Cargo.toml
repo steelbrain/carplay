@@ -1,0 +1,33 @@
+[package]
+name = "carplay-iap2"
+description = "Sans-IO implementation of the iAP2 link layer, control session, and the accessory-side state machine."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+bytes.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+carplay-mfi.workspace = true
+# Verifying challenge responses in the simulated device.
+p256.workspace = true
+# Initial sequence numbers and the simulated device's challenge.
+rand_core.workspace = true
+# Optional `Serialize` for the metadata types (feature `serde`).
+serde = { workspace = true, optional = true }
+
+[features]
+# `serde::Serialize` for the Now Playing, route guidance, call and power types.
+serde = ["dep:serde"]
+
+[dev-dependencies]
+carplay-mfi = { workspace = true, features = ["testing"] }
+hex.workspace = true
+# Checks the `serde` output in tests.
+toml.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,25 @@
+[package]
+name = "carplay-mfi"
+description = "Software MFi authentication coprocessor: loads an Apple-issued accessory identity and signs challenges."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+# Exposes the development identity (identities/dev-identity/) for other crates' tests and the simulator.
+testing = []
+# Compiles an identity into the crate (`embedded` module); see build.rs for the source.
+embedded-identity = []
+
+[dependencies]
+p256.workspace = true
+sha2.workspace = true
+cms.workspace = true
+x509-cert.workspace = true
+der.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,28 @@
+[package]
+name = "carplay-bluetooth"
+description = "BlueZ integration: adapter setup, pairing agent, and the iAP2 RFCOMM profile."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+# Build libdbus from source and link it statically: no libdbus headers/pkg-config at build
+# time and no libdbus-1.so at run time (needs a C compiler). No effect off Linux.
+vendored-dbus = ["dep:dbus", "dbus/vendored"]
+
+[dependencies]
+thiserror.workspace = true
+tokio.workspace = true
+uuid.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+bluer = { version = "0.17.4", features = ["bluetoothd", "rfcomm"] }
+futures.workspace = true
+tracing.workspace = true
+# Only named to forward the `vendored` feature; bluer brings the same version.
+dbus = { version = "0.9", optional = true }
+
+[lints]
+workspace = true

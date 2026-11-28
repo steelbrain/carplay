@@ -1,0 +1,711 @@
+# 日本語 (ja): the words of the receiver's screens, translated from en.toml, whose
+# header explains the format. This file is rewritten from en.toml when English
+# changes (`sync_catalogs` in crates/carplay-ui/src/i18n/tests.rs), keeping the
+# translations: the notes above the messages are en.toml's, and notes of your own
+# here would not survive.
+
+same-as-english = ["settings.screen.hd"]
+
+[button]
+# Buttons say what they do. They are short: most sit side by side or beside a page title.
+quit = "終了"
+# Opens pairing for 3 minutes; also the main page's title then (main.pairing.title).
+pair = "新しいiPhoneをペアリング"
+# Shown while CarPlay runs and this screen was opened from CarPlay's dock.
+back-to-carplay = "CarPlayに戻る"
+disconnect = "接続解除"
+save = "保存"
+# Ends typing the name (also the keyboard's Done key).
+done = "完了"
+# Goes back one page.
+back = "戻る"
+# On one paired iPhone's page; it asks first (phone.forget.confirm).
+forget-phone = "このiPhoneの登録を解除"
+# Confirms forgetting the iPhone.
+forget = "登録解除"
+cancel = "キャンセル"
+# Fixes the problems the receiver can fix by itself (it may ask for the computer's password).
+fix = "修正"
+# Shows and hides a problem's technical details.
+details = "詳細"
+hide-details = "詳細を非表示"
+
+[main.starting]
+# Under the status line (status.*) while the receiver starts.
+wait = "しばらくお待ちください。"
+# The same, while a problem shows above it.
+fix = "続けるには、上の問題を解決してください。"
+
+[main.stopped]
+# The receiver stopped for a problem shown above (finding.cannot-start.*).
+title = "CarPlayを開始できません"
+detail = "上の問題を解決してから、CarPlayを再起動してください。"
+
+[main.no-phone]
+# No iPhone has paired yet.
+title = "まだペアリングしていません"
+detail = "*新しいiPhoneをペアリング*を押して、この画面の手順に従ってください。"
+
+[main.waiting]
+# iPhones have paired; none is connected.
+title = "iPhoneを待っています"
+detail = "ペアリング済みのiPhoneが近くにあり、BluetoothとWi-Fiがオンになっていれば、CarPlayは自動的に開始されます。30秒ほどかかる場合があります。"
+# The same, when this device's Bluetooth does not work.
+no-bluetooth = "Bluetoothが機能していないため、新しいiPhoneはペアリングできません。以前接続したiPhoneは、引き続きWi-Fiで接続できます。"
+
+[main.pair-window.minutes]
+# Under "Pair a new iPhone": how long pairing stays open after it is pressed, {count}
+# minutes. "This car" is the device the receiver runs on; .tv says "this TV".
+car = { other = "押してから{count}分間だけ、新しいiPhoneがこの車を検出できます。" }
+tv = { other = "押してから{count}分間だけ、新しいiPhoneがこのテレビを検出できます。" }
+
+[main.pair-window.seconds]
+# The same, when the time is not whole minutes: {count} seconds.
+car = { other = "押してから{count}秒間だけ、新しいiPhoneがこの車を検出できます。" }
+tv = { other = "押してから{count}秒間だけ、新しいiPhoneがこのテレビを検出できます。" }
+
+[main.pairing]
+# The title while iPhones can pair: on first run, with no iPhone paired yet.
+title-first = "CarPlayを設定"
+# The same, once an iPhone has paired before.
+title = "新しいiPhoneをペアリング"
+# Under the pairing steps: {name} is the name the iPhone lists under Available Cars.
+not-found = "「{name}」が見つかりませんか？"
+not-found-help = "その画面を開いたまま数秒待つか、*設定*＞*Bluetooth*で探してください。"
+
+[main.ready]
+# The card beside the pairing steps, with the countdown.
+title = "ペアリングできます"
+# {name}: the name iPhones list while they pair.
+timed = "近くのiPhoneは、時間切れになるまで「{name}」を検出できます。"
+# The same on first run, when pairing stays open.
+untimed = "近くのiPhoneは、1台が接続するまで「{name}」を検出できます。"
+
+[main.code]
+# The title while the iPhone shows a pairing code.
+title = "コードを確認"
+# Above the six-digit code.
+label = "ペアリングコード"
+confirm = "iPhoneに同じコードが表示されていることを確認してから、iPhoneで*ペアリング*をタップしてください。"
+
+[main.code.confirm-here]
+# Android, where its own dialog asks to confirm the code on this device too.
+car = "まず、この車で*ペア設定する*をタップしてください。次に、iPhoneに同じコードが表示されていることを確認し、iPhoneで*ペアリング*をタップしてください。"
+tv = "まず、このテレビで*ペア設定する*をタップしてください。次に、iPhoneに同じコードが表示されていることを確認し、iPhoneで*ペアリング*をタップしてください。"
+
+[main.connecting]
+# The title while an iPhone that paired or was reached sets up CarPlay.
+title = "iPhoneに接続中"
+# The same with the iPhone's name, {phone}.
+title-named = "{phone}に接続中"
+# Under the title when an iPhone that paired before connects again: it asks nothing, so
+# no pairing steps are shown.
+reconnecting = "iPhoneがWi-Fi経由でCarPlayを設定しています。準備ができると、ここにCarPlayが表示されます。"
+
+[main.paired]
+# The card beside the steps while the iPhone sets up CarPlay.
+title = "ペアリング完了"
+detail = "iPhoneがWi-Fi経由でCarPlayを設定しています。準備ができると、この画面に表示されます。"
+
+[main.carplay]
+# CarPlay runs, and this screen was opened from CarPlay's dock. {phone}: the iPhone's name.
+title = "CarPlayを実行中"
+connected = "{phone}が接続されています。"
+disconnect-note = "接続を解除するとCarPlayは終了しますが、ペアリングは残ります。"
+
+[main.carplay-starting]
+# CarPlay has started, and its picture has not arrived yet.
+title = "CarPlayを開始中"
+detail = "{phone}が接続されています。まもなくここにCarPlayが表示されます。"
+
+[main.phones]
+# The list of paired iPhones on the main page.
+title = "ペアリング済みのiPhone"
+none = "まだありません。ペアリングしたiPhoneはここに表示されます。"
+# Under the name of the iPhone CarPlay runs with.
+connected = "接続済み"
+
+[guide]
+# The pairing steps, numbered 1 to 5. Write the iPhone's labels as iOS shows them in your
+# language (Settings, General, CarPlay, Available Cars, Pair, Connect to CarPlay, Connect).
+turn-on = "iPhoneで*Bluetooth*と*Wi-Fi*をオンにします。"
+open-settings = "*設定*＞*一般*＞*CarPlay*を開きます。"
+# {name}: the name the iPhone lists under Available Cars.
+tap-name = "*利用可能な車*で*「{name}」*をタップします。"
+check-code = "コードが一致したら、*ペアリング*をタップします。"
+# After Pair, the iPhone shows a card titled Connect to CarPlay; its button Connect starts
+# CarPlay (iOS 26 and later).
+connect = "*CarPlayに接続*で*接続*をタップします。"
+
+[settings]
+# The page title, and the button that opens the page.
+title = "設定"
+# Beside the page title once a change would restart Wi-Fi and Bluetooth.
+restart-note = "保存するとWi-FiとBluetoothが再起動します。"
+# The same while CarPlay runs.
+restart-note-carplay = "保存するとWi-FiとBluetoothが再起動し、CarPlayの接続が解除されます。"
+
+[settings.name]
+# The receiver's name: the row, and the title of the page that edits it.
+title = "名前"
+# Under the field, when the name is empty or only spaces.
+empty = "空白以外の文字を1つ以上入力してください。"
+# Under the field, when the name has more than {count} characters.
+too-many = { other = "{count}文字以内にしてください。" }
+# Under the field, when the name has at most 32 characters but more than 32 bytes: letters
+# outside ASCII take two to four bytes each (Chinese and Japanese characters three).
+too-long = "長すぎます。日本語やアクセント付きの文字、記号は2文字以上として数えられます。"
+
+[settings.name.explanation]
+# Under the Name row.
+car = "iPhoneに表示されるこの車の名前です。"
+tv = "iPhoneに表示されるこのテレビの名前です。"
+
+[settings.name.help]
+# Under the field while the name is fine. {count}: the most characters it may have.
+car = { other = "iPhoneには、この車がこの名前で表示されます。最大{count}文字です。" }
+tv = { other = "iPhoneには、このテレビがこの名前で表示されます。最大{count}文字です。" }
+
+[settings.screen]
+# The size CarPlay draws its picture at: the row, and the title of its page.
+title = "画面サイズ"
+explanation = "CarPlayを表示する大きさです。"
+# At the top of the Screen size page.
+page-explanation = "通常は「自動」で問題ありません。選ぶ場合は、この画面のサイズを選んでください。"
+# The first choice: the receiver picks the size.
+automatic = "自動"
+# Under Automatic, before the receiver has picked a size.
+picks = "サイズを自動で選択します"
+# Under Automatic: the size the receiver picked, {width} by {height} pixels.
+size-now = "現在は{width} × {height}"
+# Under a size that is this screen's own, {width} by {height} pixels.
+size-this-screen = "{width} × {height}（この画面）"
+# The sizes by name, each with its pixels under it: 800 × 480, 1024 × 600, 1280 × 480,
+# 1280 × 720, 1920 × 720, 1920 × 1080, and any other.
+small = "小"
+medium = "中"
+wide = "ワイド"
+hd = "HD"
+extra-wide = "超ワイド"
+full-hd = "フルHD"
+custom = "カスタム"
+
+[settings.platform]
+# The row that opens the platform's own page, on Android: what the device supports, and
+# the log.
+device-report = "デバイスレポート"
+explanation = "このデバイスの対応機能とログです。"
+
+[settings.restart]
+# The row above Quit (settings.quit), on every device, also where Quit is not offered. It
+# stops the receiver and starts it again: on Linux the window closes and opens again; on
+# Android the app stays open. Then the receiver calls its paired iPhones again, so one that
+# was connected comes back with nothing to do on it.
+title = "再起動"
+explanation = "CarPlayを停止して、もう一度開始します。iPhoneは自動的に再接続されます。"
+
+[settings.quit]
+# The last row of Settings where the window has no other way to close. The explanation
+# holds on Linux, where the window closes, and on Android, where the app closes and
+# stays closed when the device restarts.
+title = "終了"
+explanation = "もう一度開始するまでCarPlayを停止します。"
+
+[phone]
+# The page of one paired iPhone, titled with its name. Beside the title while it runs
+# CarPlay.
+connected-now = "接続済み"
+# Under the card. {address}: the iPhone's Bluetooth address (AA:BB:CC:DD:EE:FF).
+address = "Bluetoothアドレス：{address}"
+# Asked before forgetting. {phone}: the iPhone's name.
+confirm = "{phone}の登録を解除しますか？"
+
+[phone.forget]
+# The card's title.
+title = "このiPhoneの登録を解除"
+
+[phone.forget.explanation]
+# What Forget does. {receiver}: the receiver's name as the iPhone lists it in Settings >
+# General > CarPlay.
+car = "この車からiPhoneの登録が解除されます。このiPhoneでCarPlayをもう一度使うには、再度ペアリングしてください。iPhoneでも、*設定*＞*一般*＞*CarPlay*で「{receiver}」の登録を解除してください。"
+tv = "このテレビからiPhoneの登録が解除されます。このiPhoneでCarPlayをもう一度使うには、再度ペアリングしてください。iPhoneでも、*設定*＞*一般*＞*CarPlay*で「{receiver}」の登録を解除してください。"
+
+[phone.forget.explanation-connected]
+# The same, while the iPhone runs CarPlay.
+car = "この車からiPhoneの登録が解除されます。このiPhoneでCarPlayをもう一度使うには、再度ペアリングしてください。先にCarPlayが終了します。iPhoneでも、*設定*＞*一般*＞*CarPlay*で「{receiver}」の登録を解除してください。"
+tv = "このテレビからiPhoneの登録が解除されます。このiPhoneでCarPlayをもう一度使うには、再度ペアリングしてください。先にCarPlayが終了します。iPhoneでも、*設定*＞*一般*＞*CarPlay*で「{receiver}」の登録を解除してください。"
+
+[problems]
+# The page that lists every problem.
+title = "問題"
+# On the problem banner of the main page: how many more problems the list has.
+more = { other = "ほか{count}件" }
+
+[keyboard]
+# Keys of the on-screen keyboard (its letters are the English QWERTY ones).
+shift = "シフト"
+delete = "削除"
+space = "空白"
+
+[settings.language]
+# The Language row of Settings, and the title of the page it opens.
+title = "言語"
+# Under the row's title.
+explanation = "この画面の表示言語です。"
+# The row's value with Automatic chosen: {language} is the system language's own name
+# (English, 简体中文, Français, ...).
+automatic-value = "自動（{language}）"
+# The first choice on the Language page: the system's language.
+automatic = "自動"
+
+[status]
+# The main status line while the receiver starts, restarts or stops: a few words, no full
+# stop.
+starting = "開始中"
+restarting-wifi = "Wi-Fiを再起動中"
+starting-own-wifi = "CarPlay専用のWi-Fiを開始中"
+saving-settings = "設定を保存中"
+stopping = "停止中"
+setup-done = "セットアップ完了、再起動中"
+cannot-start-yet = "まだ開始できません"
+fixing = "問題を修正中"
+# Android: the receiver is stopped, and the problem above it (android.finding.stopped) has
+# Fix to start it.
+not-running = "CarPlayは停止しています"
+
+# Problems the receiver finds on Linux. Each has a title of a few words, then a detail:
+# what the problem stops, and what to do. "Fix" and "Details" in a detail are the problem's
+# buttons: use the words of button.fix and button.details. A title or detail ending in
+# "-fix" is the one shown when the Fix button can fix the problem.
+
+# Problems that stop the receiver before it starts; only Quit is left.
+[finding.cannot-start.settings-file]
+title = "CarPlayの設定ファイルを読み込めません"
+detail = "ファイル名と行は「詳細」に表示されます。ファイルを削除しても構いません。CarPlayは設定ファイルがなくても動作します。"
+
+[finding.cannot-start.preview]
+# The page that shows the receiver's screen in a web browser (`carplay run --preview`).
+title = "プレビューページを開始できません"
+detail = "別のプログラムがそのアドレスを使用している可能性があります。理由は「詳細」に表示されます。"
+
+[finding.cannot-start.identity]
+# MFi: Apple's accessory authentication; the identity is its certificate and key.
+title = "CarPlayのMFi IDを読み込めません"
+detail = "iPhoneが接続するにはMFi IDが必要です。失敗した内容は「詳細」に表示されます。"
+
+[finding.cannot-start.state]
+title = "CarPlayの保存データを開けません"
+detail = "ペアリング済みのiPhoneとWi-Fiのパスワードが保存されています。フォルダ名は「詳細」に表示されます。"
+
+[finding.cannot-start.already-running]
+# Another copy of the receiver runs on this computer (as the same user).
+title = "CarPlayはすでに実行中です"
+detail = "このコンピュータでは別のCarPlayが実行中です。同時に実行できるのは1つだけです。プロセスIDは「詳細」に表示されます。"
+
+[finding.cannot-start.wifi-address]
+title = "Wi-Fiアダプタのアドレスを読み取れません"
+detail = "CarPlayはこのアドレスをもとにWi-Fiネットワークに名前を付けます。アダプタ名は「詳細」に表示されます。"
+
+[finding.cannot-start.general]
+title = "CarPlayを開始できません"
+detail = "理由は「詳細」に表示されます。"
+
+[finding.development-identity]
+title = "これはテストビルドです"
+detail = "iPhoneはこのビルドに接続しません。CarPlayの正式なビルドをインストールしてください。"
+
+[finding.settings-not-saved]
+title = "設定は保存されませんでした"
+detail = "何も変更されていません。理由は「詳細」に表示されます。"
+
+[finding.network-failed]
+title = "CarPlayのWi-Fiを開始できませんでした"
+# With other problems on the list that keep it from starting.
+detail-blocked = "ここに表示されているほかの問題が解決すると、自動的に開始されます。"
+detail-seconds = { other = "CarPlayは{count}秒後に再試行します。問題が続く場合、理由は「詳細」に表示されます。" }
+detail-minutes = { other = "CarPlayは{count}分後に再試行します。問題が続く場合、理由は「詳細」に表示されます。" }
+
+[finding.setup-in-terminal]
+title = "ターミナルでセットアップを完了してください"
+detail = "この画面ではパスワードを入力できません。「詳細」に表示されるコマンドをターミナルで実行してください。完了すると、CarPlayは自動的に再起動します。"
+
+[finding.setup-failed]
+title = "セットアップが完了しませんでした"
+detail = "「修正」を押して、もう一度お試しください。"
+
+[finding.own-network-failed]
+title = "CarPlayはこのコンピュータのネットワークを使用します"
+# {network}: the name of the Wi-Fi network this computer is on.
+detail-network = "CarPlay専用のネットワークを開始できませんでした。iPhoneがすでに「{network}」に接続していて、そのネットワークでデバイス同士が通信できる必要があります。"
+detail = "CarPlay専用のネットワークを開始できませんでした。iPhoneがこのコンピュータと同じネットワークに接続していて、そのネットワークでデバイス同士が通信できる必要があります。"
+
+[finding.bluetooth-unavailable]
+title = "Bluetoothが機能していません"
+detail = "新しいiPhoneはペアリングできません。以前接続したiPhoneは、引き続きWi-Fiで接続できます。"
+
+[finding.shared-network-no-connection]
+title = "iPhoneが接続しませんでした"
+detail = "iPhoneがこのコンピュータと同じWi-Fiネットワークに接続していて、そのネットワークでデバイス同士が通信できる必要があります。"
+# This computer was not connected to its network when the iPhone was sent there.
+detail-away = "このコンピュータは現在ネットワークに接続していません。再接続されると、iPhoneにもう一度接続先を伝えます。"
+# This computer's address on its network changed after the iPhone was sent to the old one.
+detail-readdressed = "iPhoneの接続中に、このコンピュータのネットワーク上のアドレスが変わりました。次にiPhoneが接続するときに、新しいアドレスを伝えます。"
+
+[finding.shared-network-not-shared]
+# On a network this computer shares with the iPhone: the iPhone was asked which Wi-Fi network
+# to join and named none (its user declined, or did not answer in time). *Bluetooth* is the
+# iPhone's setting of that name; turning it off and on again connects anew, and the new
+# connection asks again.
+title = "iPhoneがWi-Fiネットワークを共有しませんでした"
+detail = "このコンピュータには、iPhoneが接続すべきWi-Fiネットワークがわかりません。iPhoneで*Bluetooth*をオフにしてからオンに戻すと、もう一度確認されます。iPhoneでWi-Fiネットワークの共有を求められたら、許可してください。または、CarPlayの設定ファイルでネットワーク名を指定してください。方法は「詳細」に表示されます。"
+# The same, but the iPhone named its network, and CarPlay can't use that one (an open
+# network, say). Details says why in English.
+title-unusable = "CarPlayはiPhoneのWi-Fiネットワークを使用できません"
+# {network}: the name of the Wi-Fi network the iPhone named.
+detail-unusable = "iPhoneから「{network}」が共有されましたが、CarPlayはそのネットワークでは動作できません。理由と変更が必要な点は「詳細」に表示されます。"
+
+# Problems `carplay check` finds, in plain words.
+[finding.restart]
+title-again = "CarPlayはまだ権限を使用できません"
+detail-again = "セットアップ後にもう一度起動しましたが、実行環境によって権限の使用が妨げられています。サンドボックス、デバッガ、コンテナなどが原因の場合があります。その外からCarPlayを開いてください。考えられる原因は「詳細」に表示されます。"
+title = "セットアップを完了するにはCarPlayを再起動してください"
+detail = "セットアップが完了しました。使用するには、CarPlayを閉じてもう一度開いてください。"
+
+[finding.needs-setup]
+title = "CarPlayの初回セットアップが必要です"
+detail = "CarPlay専用のWi-Fiネットワークを実行するための許可が必要です。「修正」を押して、このコンピュータのパスワードを入力してください。"
+
+[finding.group]
+title = "セットアップを完了する必要があります"
+detail = "このユーザには、CarPlayのWi-Fiネットワークを実行する許可がまだありません。「修正」を押して許可してください。"
+
+[finding.nosuid]
+title = "このフォルダではCarPlayが権限を取得できません"
+detail = "このフォルダがあるドライブでは権限が許可されていません。CarPlayをホームフォルダなど別のフォルダに移動して、そこから開いてください。理由は「詳細」に表示されます。"
+
+[finding.permissions-shared]
+title = "セットアップが完了していません"
+detail-fix = "CarPlayは動作していますが、iPhoneのためにこのコンピュータのファイアウォールを開くことも、Bluetoothで車として表示されることもできません。「修正」を押してセットアップを完了してください。"
+detail = "CarPlayは動作していますが、iPhoneのためにこのコンピュータのファイアウォールを開くことも、Bluetoothで車として表示されることもできません。セットアップを完了するには、CarPlayを閉じてもう一度開いてください。"
+
+[finding.identity]
+title = "このCarPlayは認証を行えません"
+detail = "認証できないと、iPhoneは接続しません。理由は「詳細」に表示されます。"
+
+[finding.key-file-mode]
+title = "秘密鍵ファイルが保護されていません"
+detail = "このコンピュータのほかのユーザが読み取れる状態です。修正するコマンドは「詳細」に表示されます。"
+
+[finding.state]
+title = "保存されたペアリング情報を読み込めません"
+detail = "読み込めるようになるまで、CarPlayは開始できません。理由は「詳細」に表示されます。"
+
+[finding.wifi]
+title = "使用できるWi-Fiアダプタがありません"
+detail = "CarPlayには、専用のネットワークを実行できるWi-Fiアダプタが必要です。アダプタを接続してください。CarPlayは数秒ごとに確認します。不足しているものは「詳細」に表示されます。"
+
+[finding.ap-program]
+title = "Wi-Fiのコンポーネントがありません"
+detail = "CarPlay専用のWi-Fiネットワークを実行するのに必要です。インストール方法は「詳細」に表示されます。"
+
+[finding.rfkill-wifi]
+title-fix = "Wi-Fiがオフになっています"
+detail-fix = "CarPlayにはWi-Fiが必要です。「修正」を押してオンにしてください。"
+title = "Wi-Fiがスイッチでオフになっています"
+detail = "CarPlayにはWi-Fiが必要です。このコンピュータの無線スイッチまたはキーでオンにしてください。"
+
+[finding.network-fallback]
+title = "CarPlayはこのコンピュータのネットワークを使用します"
+detail = "iPhoneが同じネットワークに接続していて、そのネットワークでデバイス同士が通信できる必要があります。CarPlay専用のネットワークを実行できない理由は「詳細」に表示されます。"
+
+[finding.shared-network]
+title = "このコンピュータのネットワークは使用できません"
+detail = "CarPlayには、パスワードで保護され、デバイス同士が通信できるWi-Fiネットワークが必要です。不足しているものは「詳細」に表示されます。"
+
+[finding.networkmanager]
+title = "CarPlayはまだWi-Fiを使用できません"
+detail = "このコンピュータのネットワークマネージャがWi-Fiを渡しません。「修正」を押して許可してください。"
+
+[finding.networkmanager-udev]
+title = "Wi-Fiが取り戻される可能性があります"
+detail = "このコンピュータのネットワークマネージャが、CarPlayのWi-Fiを取り戻す可能性があります。「修正」を押して防止してください。"
+
+[finding.firewalld]
+title = "ファイアウォールがiPhoneをブロックする可能性があります"
+detail = "「修正」を押して、このコンピュータのファイアウォールでiPhoneからの通信を許可してください。"
+
+[finding.nftables]
+title = "このコンピュータのファイアウォールルールがiPhoneをブロックする可能性があります"
+detail = "CarPlayはこれらのルールを変更できません。許可が必要な内容は「詳細」に表示されます。"
+
+[finding.xtables-lock]
+title = "iPhone用にファイアウォールを開けません"
+detail = "「修正」を押して許可してください。"
+
+[finding.rfkill-bluetooth]
+title-fix = "Bluetoothがオフになっています"
+detail-fix = "新しいiPhoneはペアリングできません。「修正」を押してオンにしてください。"
+title = "Bluetoothがスイッチでオフになっています"
+detail = "新しいiPhoneはペアリングできません。このコンピュータの無線スイッチまたはキーでオンにしてください。"
+
+[finding.bluetooth-adapter]
+title = "Bluetoothアダプタが見つかりません"
+detail = "アダプタがないと、新しいiPhoneはペアリングできません。以前接続したiPhoneは、引き続きWi-Fiで接続できます。"
+
+[finding.bluetoothd]
+title-fix = "Bluetoothが実行されていません"
+detail-fix = "新しいiPhoneはペアリングできません。「修正」を押して開始してください。"
+title = "Bluetoothソフトウェアがありません"
+detail = "新しいiPhoneはペアリングできません。インストール方法は「詳細」に表示されます。"
+
+[finding.btmgmt]
+title = "Bluetoothツールがありません"
+detail = "このツールがないと、iPhoneのBluetoothリストでこの機器に車のアイコンが表示されません。インストール方法は「詳細」に表示されます。"
+
+[finding.console-access]
+title = "画面とタッチにアクセスできません"
+detail-fix = "デスクトップなしで表示するために必要です。「修正」を押してから、ログアウトしてもう一度ログインしてください。"
+detail = "アクセスが許可されました。使用するには、ログアウトしてもう一度ログインしてください。"
+
+[finding.audio-root]
+title = "サウンドが意図しない場所で再生される可能性があります"
+detail = "CarPlayは管理者として実行されています。セットアップ後は、自分のユーザとして実行してください。"
+
+# Problems the Android app finds (a head unit, a phone or tablet standing in for one, or a
+# TV), shown on the same screen as the problems above, with the same buttons: "Fix" and
+# "Details" are button.fix and button.details. *Allow* and *Allow all the time* are the
+# buttons of Android's own permission dialog, and "Nearby devices", "Location" and "display
+# over other apps" Android's names for its permissions: write them as Android shows them in
+# your language. *Settings*, *Bluetooth*, *Wi-Fi* and *Forget This Device* are the iPhone's.
+[android.finding.stopped]
+# The receiver is not running; Fix starts it.
+title = "CarPlayは停止しています"
+# It stopped for an error (under Details).
+detail-error = "問題が発生したため停止しました。「修正」を押して、もう一度開始してください。"
+# It was stopped, or has not started yet.
+detail = "「修正」を押して開始してください。"
+
+[android.finding.test-build]
+# A build with the development identity, which iPhones refuse. MFi: Apple's accessory
+# authentication; the identity is its certificate and key.
+title = "このビルドはiPhoneに接続できません"
+detail = "ライセンスを受けたMFi IDを使わずにビルドされています。iPhoneは、代わりに使われているIDを受け付けません。"
+
+[android.finding.no-bluetooth]
+title = "このデバイスにはBluetoothがありません"
+detail = "新しいiPhoneはペアリングできません。以前接続したiPhoneは、引き続きWi-Fiで接続できます。"
+
+[android.finding.nearby]
+# Android's "Nearby devices" permission (Bluetooth and Wi-Fi Direct) is not granted.
+title = "「付近のデバイス」が許可されていません"
+detail = "この権限がないと、iPhoneはペアリングも接続もできません。「修正」を押して、*許可*を選んでください。"
+
+[android.finding.bluetooth-off]
+title = "Bluetoothがオフになっています"
+detail = "iPhoneのペアリングとCarPlayの開始に必要です。「修正」を押してオンにしてください。"
+
+[android.finding.pair-again]
+# A paired iPhone lost its pairing (it was forgotten on the iPhone), so this device stopped
+# calling it. {phone}: the iPhone's name.
+title = "「{phone}」の再ペアリングが必要です"
+# The same for {count} iPhones (2 or more).
+title-count = { other = "{count}台のiPhoneの再ペアリングが必要です" }
+
+[android.finding.pair-again.detail]
+# Under either title: {count} (not shown) is how many iPhones need to pair again and picks
+# the form. *Pair a new iPhone* is this screen's button (button.pair): use its words.
+car = { other = "iPhoneにこの車とのペアリング情報が残っていないため、この車からの接続を停止しています。*新しいiPhoneをペアリング*を押して、もう一度ペアリングしてください。" }
+tv = { other = "iPhoneにこのテレビとのペアリング情報が残っていないため、このテレビからの接続を停止しています。*新しいiPhoneをペアリング*を押して、もう一度ペアリングしてください。" }
+
+[android.finding.pairing-failed]
+# Pairing a new iPhone ended without a pairing. {phone}: the iPhone's name.
+title-named = "「{phone}」とのペアリングが完了しませんでした"
+# The same when the iPhone's name is not known.
+title = "iPhoneとのペアリングが完了しませんでした"
+
+[android.finding.pairing-failed.detail]
+# {name}: what the iPhone lists this device as under Settings > Bluetooth. "The info button"
+# is the round (i) beside it; *Forget This Device* is the iPhone's button on that page, and
+# the last *Pair* the button of Android's pairing dialog on this device.
+car = "iPhoneで*設定*＞*Bluetooth*を開き、「{name}」が表示されていれば、横にある情報ボタンをタップして*このデバイスの登録を解除*をタップしてください。そのあと、もう一度ペアリングし、コードが表示されたら先にこの車で*ペア設定する*をタップしてください。"
+tv = "iPhoneで*設定*＞*Bluetooth*を開き、「{name}」が表示されていれば、横にある情報ボタンをタップして*このデバイスの登録を解除*をタップしてください。そのあと、もう一度ペアリングし、コードが表示されたら先にこのテレビで*ペア設定する*をタップしてください。"
+
+[android.finding.location]
+# Android's location permission is not granted.
+title = "位置情報へのアクセスが許可されていません"
+# On a TV, which sends the iPhone to the home network: Android shows that network's name
+# only to apps with location access.
+detail-home-network = "Androidでは、この権限がないと、このアプリに自宅のネットワーク名が表示されません。「修正」を押して、位置情報へのアクセスを許可してください。"
+# Elsewhere: Android 10 to 12 create the receiver's own Wi-Fi network only with it.
+detail-own-network = "Androidでは、この権限がないと、このデバイスでCarPlay専用のWi-Fiネットワークを作成できません。「修正」を押して、位置情報へのアクセスを許可してください。"
+
+[android.finding.location-off]
+# Android's location setting (the switch, not the permission) is off.
+title = "位置情報がオフになっています"
+detail = "Androidでは、位置情報がオフだと、このデバイスでCarPlay専用のWi-Fiネットワークを作成できません。「修正」を押してオンにしてください。"
+
+[android.finding.background-location]
+# Android 10 to 12: started at power-on, the receiver needs location access "all the time".
+title = "電源オン時にCarPlayのWi-Fiを開始できません"
+detail = "Android 10～12では、位置情報へのアクセスを常に許可している場合にのみ開始できます。「修正」を押して、*常に許可*を選んでください。"
+
+[android.finding.wifi]
+title = "CarPlayのWi-Fiを開始できませんでした"
+detail = "iPhoneがCarPlayを表示するには、このWi-Fiが必要です。「修正」を押して、もう一度お試しください。"
+
+[android.finding.bonjour]
+# Announcing the receiver on Wi-Fi (Bonjour) failed.
+title = "iPhoneがWi-FiでCarPlayを見つけられません"
+detail = "ペアリング済みのiPhoneが自動的に再接続しない場合があります。「修正」を押して、もう一度お試しください。"
+
+[android.finding.network]
+# On a home network this device shares with the iPhone: the iPhone was sent to it and did
+# not connect over it.
+title = "iPhoneがネットワークに接続しませんでした"
+# {network}: that network's name.
+detail-network = "iPhoneも「{network}」に接続している必要があります。ゲストネットワークや、デバイス同士の通信を遮断するルーターでは動作しません。"
+
+[android.finding.network.detail]
+# The same when the network's name is not known.
+car = "iPhoneもこの車と同じネットワークに接続している必要があります。ゲストネットワークや、デバイス同士の通信を遮断するルーターでは動作しません。"
+tv = "iPhoneもこのテレビと同じネットワークに接続している必要があります。ゲストネットワークや、デバイス同士の通信を遮断するルーターでは動作しません。"
+
+[android.finding.shared-network-not-shared.detail]
+# On a home network this device shares with the iPhone: the iPhone was asked which Wi-Fi
+# network to join and named none, and Android does not show this device's (on Ethernet, or
+# without location access). Under finding.shared-network-not-shared.title. *Bluetooth* is the
+# iPhone's setting; turning it off and on again connects anew, and the new connection asks
+# again. The app then also asks for the network's name in a dialog of its own
+# (android.home-network).
+car = "この車には、iPhoneが接続すべきWi-Fiネットワークがわかりません。iPhoneで*Bluetooth*をオフにしてからオンに戻すと、もう一度確認されます。iPhoneでWi-Fiネットワークの共有を求められたら、許可してください。または、この車でネットワーク名を求められたら入力してください。"
+tv = "このテレビには、iPhoneが接続すべきWi-Fiネットワークがわかりません。iPhoneで*Bluetooth*をオフにしてからオンに戻すと、もう一度確認されます。iPhoneでWi-Fiネットワークの共有を求められたら、許可してください。または、このテレビでネットワーク名を求められたら入力してください。"
+
+[android.finding.phone-wifi]
+# On a home network: the iPhone asks its user whether to share the Wi-Fi network (iOS's
+# own prompt, whose button is *Allow*).
+title = "iPhoneでWi-Fiの共有を求められています"
+
+[android.finding.phone-wifi.detail]
+car = "この車にネットワークのパスワードを伝えるには、iPhoneで*許可*をタップしてください。"
+tv = "このテレビにネットワークのパスワードを伝えるには、iPhoneで*許可*をタップしてください。"
+
+[android.finding.wifi-join]
+# {network}: the name of this device's own Wi-Fi network; {password}: its password.
+detail = "iPhoneで*設定*＞*Wi-Fi*を開き、「{network}」をタップしてください。パスワードは{password}です。"
+
+[android.finding.wifi-join.title]
+# The iPhone was sent to this device's own Wi-Fi network 30 seconds ago and has not joined.
+car = "iPhoneがこの車のWi-Fiに接続していません"
+tv = "iPhoneがこのテレビのWi-Fiに接続していません"
+
+[android.finding.notifications]
+title = "通知が許可されていません"
+detail = "ほかのアプリを開いていると、CarPlayの準備ができても通知されません。「修正」を押して、*許可*を選んでください。"
+
+[android.finding.microphone]
+title = "マイクが許可されていません"
+detail = "Siriや通話相手に声が届きません。「修正」を押して、マイクへのアクセスを許可してください。"
+
+[android.finding.overlay]
+# Android's "display over other apps" permission is not granted.
+title = "CarPlayを自動的に開けません"
+detail = "iPhoneが接続したときにCarPlayが表示されるように、「修正」を押して「他のアプリの上に重ねて表示」を許可してください。"
+
+# The Android app's notification while CarPlay runs (a title, a line under it, its buttons),
+# and the alerts that bring CarPlay forward. Android shows them in plain text: no semibold.
+[android.notification]
+# The names of the two kinds of notification, in Android's settings for the app.
+channel = "レシーバー"
+channel-alerts = "接続の通知"
+# The notification's button: stops CarPlay until the app is opened again.
+stop = "停止"
+# Under status.starting.
+starting = "Wi-FiとBluetoothを設定中"
+# The title while the receiver is stopped; the reason, in English, may follow under it.
+stopped = "停止しました"
+# A new iPhone pairs: the title, and the line under it with the six-digit {code}.
+pairing = "ペアリング中"
+confirm-code = "iPhoneでコード{code}を確認してください"
+# CarPlay runs with {phone}, the iPhone's name: the title, and the line under it.
+connected = "{phone}に接続済み"
+running = "CarPlayを実行中"
+# The line under it while the user went to Android from CarPlay's dock.
+showing-android = "Androidを表示中、CarPlayはバックグラウンドで実行中"
+# The iPhone sets up CarPlay over Wi-Fi: the title, with {phone}.
+connecting = "{phone}に接続中"
+# Under it, on a home network named {network}.
+joining-network = "iPhoneが「{network}」経由で接続中"
+# The iPhone first talks to this device over Bluetooth: the title with {phone}, and the line
+# under it.
+talking = "{phone}と通信中"
+bluetooth = "Bluetooth経由で設定中"
+# No iPhone is connected. "Pair a new iPhone" is the home screen's button (button.pair).
+waiting = "iPhoneを待っています"
+waiting-detail = "新しいiPhoneをペアリングするか、接続をお待ちください"
+# Alerts, when CarPlay cannot come forward by itself: tapping one shows it.
+ready = "CarPlayの準備ができました。タップすると表示されます。"
+screen-back = "iPhoneが画面を取り戻しました。タップするとCarPlayが表示されます。"
+
+[android.notification.joining]
+# Under android.notification.connecting: the iPhone joins this device's own Wi-Fi network.
+car = "iPhoneがこの車のWi-Fiに接続中"
+tv = "iPhoneがこのテレビのWi-Fiに接続中"
+
+# The Android app's own pages, opened from Settings > Device report: what this device
+# supports, and the log. Their titles, buttons and notes are translated; the report and the
+# log themselves stay in English, so they read the same whoever sends them.
+[android.report]
+# At the top of the Device report (settings.platform.device-report). "Save" is button.save.
+explanation = "このデバイスがCarPlayに提供できる機能です。「保存」を押すと、アプリのストレージ内のテキストファイルとログに書き込まれます。"
+# After Save: {path}, the file it wrote.
+saved = "{path}に保存しました"
+# After Save failed: {reason}, in English.
+not-saved = "保存できませんでした：{reason}"
+# A button that makes the receiver's own kind of network (a Wi-Fi Direct group) and reports
+# how it went; the second while it runs.
+test-wifi-direct = "Wi-Fi Directをテスト"
+testing-wifi-direct = "Wi-Fi Directをテスト中"
+# Under that button while CarPlay is stopped.
+test-explanation = "CarPlayの実行時と同じように、まず5 GHz、次に任意の帯域でWi-Fi Directグループを作成し、削除します。"
+# The same while CarPlay runs, when the button is off.
+test-when-stopped = "グループを作成・削除するため、CarPlayの停止中のみ使用できます。"
+
+[android.log]
+# The log page's title, and the Device report's button that opens it.
+title = "ログ"
+# What the connected iPhone reports about itself: that page's title, and the Log page's
+# button that opens it.
+phone-reports = "iPhoneのレポート"
+# Empties the log.
+clear = "消去"
+empty = "まだログはありません。"
+no-phone = "iPhoneが接続されていません。"
+
+# The dialog that asks for the home Wi-Fi network when the iPhone did not share it (a TV, or a
+# device on the home network): its name where Android hides it, and its password, which
+# Android never gives apps.
+[android.home-network]
+# The title when the name is asked for.
+title = "自宅のWi-Fi"
+# The title when only the password is: {network}, the network's name.
+password-title-named = "「{network}」のパスワード"
+# The same when the name is not known.
+password-title = "自宅のWi-Fiのパスワード"
+name-ethernet = "このデバイスはイーサネットに接続しているため、アプリではWi-Fiネットワークの名前を確認できません。iPhoneに表示されているとおりに入力してください。"
+name-hidden = "Androidでは、このアプリにWi-Fiネットワークの名前が表示されません。iPhoneに表示されているとおりに入力してください。"
+# The labels of the two fields.
+name-label = "ネットワーク名"
+password-label = "パスワード"
+# {network}: the network's name.
+password-named = "CarPlayを開始するために、iPhoneに「{network}」のパスワードが必要な場合があります。iPhoneからは共有されておらず、Androidではアプリがパスワードを読み取れません。"
+password = "CarPlayを開始するために、iPhoneに自宅のWi-Fiのパスワードが必要な場合があります。iPhoneからは共有されておらず、Androidではアプリがパスワードを読み取れません。"
+# Goes on without the password; the other button is button.save.
+skip = "スキップ"
+
+# Short messages Android shows over the screen for a few seconds.
+[android.toast]
+# "Pair a new iPhone" could not open Android's dialog that makes this device visible over
+# Bluetooth.
+not-visible = "このデバイスを検出可能にできません。AndroidのBluetooth設定でiPhoneとペアリングしてください。"
+# Fix could not open Android's page for "display over other apps".
+no-permission-screen = "このデバイスには、その権限の設定画面がありません"

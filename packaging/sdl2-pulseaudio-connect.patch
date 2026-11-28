@@ -1,0 +1,19 @@
+SDL 2.32.10's PulseAudio driver returns from ConnectToPulseServer without its cleanup when
+the context fails after pa_context_connect (as with a socket that takes the connection and
+closes it, which is what a socket-activated server that fails to start looks like).
+The PulseAudio main loop's thread is left behind with the loop's lock still held, and
+PULSEAUDIO_Init then unloads libpulse under it, so each failed start of SDL's audio leaks a
+thread. SDL 3's ConnectToPulseServer (3.4.18) sets the error and goes to the cleanup; this
+does the same. packaging/build-deps.sh applies it in the SDL directory of the sdl2-sys crate.
+
+--- a/src/audio/pulseaudio/SDL_pulseaudio.c
++++ b/src/audio/pulseaudio/SDL_pulseaudio.c
+@@ -354,7 +354,7 @@
+     }
+ 
+     if (state != PA_CONTEXT_READY) {
+-        return SDL_SetError("Could not connect to PulseAudio");
++        SDL_SetError("Could not connect to PulseAudio");
+         goto failed;
+     }
+ 

@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CarPlay preview</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f3f3f3; --fg: #1b1b1b; --muted: #595959; --line: #c4c4c4; --button: #ffffff;
+    --accent: #0a62d0; --overlay: rgba(20, 24, 28, 0.92); --overlay-fg: #f2f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #121212; --fg: #e4e4e4; --muted: #a3a3a3; --line: #3d3d3d; --button: #1e1e1e;
+            --accent: #5aa0ff; }
+  }
+  body { margin: 0; padding: 16px; font: 14px/1.45 system-ui, sans-serif;
+         background: var(--bg); color: var(--fg); }
+  .layout { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+  .screen { flex: 0 1 auto; min-width: 0; max-width: 100%; }
+  #frame { position: relative; box-sizing: border-box; width: calc({{WIDTH}}px + 2px);
+           max-width: 100%; min-width: 160px; resize: horizontal; overflow: hidden;
+           border: 1px solid var(--line); background: #000; }
+  #view { display: block; width: 100%; height: auto; aspect-ratio: auto {{WIDTH}} / {{HEIGHT}};
+          touch-action: none; user-select: none; -webkit-user-select: none;
+          -webkit-user-drag: none; cursor: crosshair; }
+  #host { position: absolute; inset: 0; display: flex; flex-direction: column;
+          justify-content: center; padding: 24px; background: var(--overlay);
+          color: var(--overlay-fg); cursor: pointer; }
+  #host[hidden] { display: none; }
+  #host-label { font-size: 28px; font-weight: 600; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+  button { font: inherit; color: var(--fg); background: var(--button);
+           border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  #size { color: var(--muted); }
+  p { margin: 12px 0 0; color: var(--muted); max-width: 72ch; }
+  #status { color: var(--fg); }
+  #status:empty { display: none; }
+  kbd { font: 12px ui-monospace, monospace; border: 1px solid var(--line); border-radius: 4px;
+        padding: 0 4px; }
+  #info { flex: 1 1 320px; min-width: 280px; max-width: 560px; }
+  #info section { border-top: 1px solid var(--line); padding: 10px 0 12px; }
+  #info section[hidden] { display: none; }
+  #info h2 { font-size: 13px; font-weight: 600; margin: 0 0 6px; color: var(--muted); }
+  .headline { font-size: 16px; font-weight: 600; }
+  .sub { color: var(--muted); }
+  .playing { display: flex; gap: 12px; align-items: flex-start; }
+  #art { width: 96px; height: 96px; object-fit: cover; border: 1px solid var(--line);
+         flex: none; }
+  #art[hidden] { display: none; }
+  progress { width: 100%; height: 6px; accent-color: var(--accent); }
+  dl { display: grid; grid-template-columns: minmax(90px, max-content) 1fr; gap: 2px 12px;
+       margin: 6px 0 0; }
+  dt { color: var(--muted); }
+  dd { margin: 0; overflow-wrap: anywhere; }
+  details summary { cursor: pointer; color: var(--muted); }
+  pre, #log { font: 12px/1.5 ui-monospace, monospace; white-space: pre-wrap;
+              overflow-wrap: anywhere; margin: 6px 0 0; }
+  #log { max-height: 280px; overflow-y: auto; }
+  .empty { color: var(--muted); }
+  .turn { display: flex; gap: 12px; align-items: center; }
+  .turn svg { width: 44px; height: 44px; flex: none; color: var(--fg); }
+  .turn svg[hidden] { display: none; }
+  #nav-distance { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  #lanes { display: flex; gap: 4px; margin-top: 8px; }
+  #lanes[hidden] { display: none; }
+  #lanes svg { width: 24px; height: 24px; border: 1px solid var(--line); border-radius: 3px;
+               color: var(--muted); }
+  #lanes svg.recommended { color: var(--accent); border-color: var(--accent); }
+</style>
+<div class="layout">
+  <div class="screen">
+    <div id="frame">
+      <img id="view" src="/stream" alt="CarPlay screen" draggable="false">
+      <div id="host" hidden>
+        <div id="host-label"></div>
+        <div>The receiver's own screen. Click to return to CarPlay.</div>
+      </div>
+    </div>
+    <div class="bar">
+      <button data-key="home">Home</button>
+      <button data-key="back">Back</button>
+      <button data-key="siri">Siri</button>
+      <button data-key="playpause">Play/Pause</button>
+      <button data-key="previous">Previous</button>
+      <button data-key="next">Next</button>
+    </div>
+    <div class="bar">
+      <button id="fit">Fit to window</button>
+      <button id="actual">Actual size</button>
+      <span id="size"></span>
+    </div>
+    <p id="status" role="status"></p>
+    <p>Click or drag on the screen to touch it; on a touchscreen, two-finger gestures work too.
+      Drag the frame's bottom-right corner to resize it. Keys: <kbd>H</kbd> home,
+      <kbd>Esc</kbd> back, <kbd>S</kbd> Siri, <kbd>Space</kbd> play/pause, <kbd>P</kbd>
+      previous, <kbd>N</kbd> next. The picture updates up to {{FPS}} times a second and stays
+      black until the phone sends video.</p>
+  </div>
+
+  <div id="info">
+    <section id="np" hidden>
+      <h2>Now playing</h2>
+      <div class="playing">
+        <img id="art" alt="Album artwork" hidden>
+        <div style="flex: 1; min-width: 0">
+          <div id="np-title" class="headline"></div>
+          <div id="np-sub" class="sub"></div>
+          <div id="np-state" class="sub"></div>
+          <progress id="np-progress" max="1" value="0" hidden></progress>
+        </div>
+      </div>
+      <details><summary>All fields</summary><dl id="np-fields"></dl></details>
+    </section>
+    <section id="nav" hidden>
+      <h2>Navigation</h2>
+      <div class="turn">
+        <svg id="nav-arrow" viewBox="-12 -12 24 24" aria-hidden="true" hidden>
+          <path d="M0 9 V-6 M-5 -1 L0 -7 L5 -1" fill="none" stroke="currentColor"
+                stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <div id="nav-distance"></div>
+          <div id="nav-headline" class="headline"></div>
+        </div>
+      </div>
+      <div id="lanes" hidden></div>
+      <div id="nav-sub" class="sub"></div>
+      <details><summary>All fields</summary><dl id="nav-fields"></dl><pre id="nav-maneuvers"></pre></details>
+    </section>
+    <section id="call" hidden>
+      <h2>Call</h2>
+      <div id="call-headline" class="headline"></div>
+      <dl id="call-fields"></dl>
+    </section>
+    <section id="carplay">
+      <h2>CarPlay</h2>
+      <dl id="carplay-fields"><dt>Session</dt><dd class="empty">No phone connected</dd></dl>
+    </section>
+    <section id="phone" hidden>
+      <h2>Phone</h2>
+      <dl id="phone-fields"></dl>
+    </section>
+    <section>
+      <h2>Events</h2>
+      <div id="log" class="empty">Nothing yet</div>
+    </section>
+    <section>
+      <details><summary>Raw metadata (also at /metadata.json)</summary><pre id="raw"></pre></details>
+    </section>
+  </div>
+</div>
+<script>
+"use strict";
+const W = {{WIDTH}}, H = {{HEIGHT}};
+const $ = id => document.getElementById(id);
+const frame = $("frame"), view = $("view"), statusLine = $("status"), sizeLabel = $("size");
+
+// ---- Size: drag the corner, or use the buttons. Remembered in this browser. ----
+function setWidth(px) {
+  frame.style.width = Math.max(160, Math.round(px)) + "px";
+}
+try {
+  const saved = Number(localStorage.getItem("carplay-preview-width"));
+  if (saved > 0) setWidth(saved);
+} catch (_) {}
+new ResizeObserver(() => {
+  const r = view.getBoundingClientRect();
+  sizeLabel.textContent =
+    `Shown at ${Math.round(r.width)} × ${Math.round(r.height)} (screen ${W} × ${H})`;
+  try {
+    localStorage.setItem("carplay-preview-width", String(frame.getBoundingClientRect().width));
+  } catch (_) {}
+}).observe(frame);
+$("fit").addEventListener("click", () => {
+  const below = document.body.scrollHeight - frame.getBoundingClientRect().bottom - window.scrollY;
+  const room = window.innerHeight - 32 - Math.min(below, 120);
+  setWidth(Math.min(document.documentElement.clientWidth - 32, room * W / H + 2));
+});
+$("actual").addEventListener("click", () => setWidth(W + 2));
+
+// ---- Input: one request at a time, in order; queued moves of a finger are merged. ----
+const queue = [];
+let sending = false;
+function send(params) {
+  if (params.touch === "move") {
+    for (let i = queue.length - 1; i >= 0; i--) {
+      if (queue[i].finger !== params.finger) continue;
+      if (queue[i].touch === "move") { queue[i] = params; return; }
+      break;
+    }
+  }
+  queue.push(params);
+  if (!sending) pump();
+}
+async function pump() {
+  sending = true;
+  while (queue.length > 0) {
+    const params = queue.shift();
+    try {
+      const response = await fetch("/input?" + new URLSearchParams(params),
+        { method: "POST", headers: { "X-Preview-Input": "1" } });
+      statusLine.textContent = response.ok
+        ? "" : `Input refused (${response.status}): ${await response.text()}`;
+    } catch (err) {
+      statusLine.textContent = `Input not delivered: ${err.message}`;
+    }
+  }
+  sending = false;
+}
+
+// Pointers: the mouse or the first finger is finger 0, a second finger is finger 1.
+const fingers = new Map();
+function point(e) {
+  const r = view.getBoundingClientRect();
+  const clamp = v => Math.min(Math.max(v, 0), 1);
+  return {
+    x: Math.round(clamp((e.clientX - r.left) / r.width) * 10000),
+    y: Math.round(clamp((e.clientY - r.top) / r.height) * 10000),
+  };
+}
+view.addEventListener("pointerdown", e => {
+  if (e.pointerType === "mouse" && e.button !== 0) return;
+  const used = new Set(fingers.values());
+  const finger = [0, 1].find(f => !used.has(f));
+  if (finger === undefined) return;
+  e.preventDefault();
+  fingers.set(e.pointerId, finger);
+  view.setPointerCapture(e.pointerId);
+  send({ touch: "down", finger, ...point(e) });
+});
+view.addEventListener("pointermove", e => {
+  const finger = fingers.get(e.pointerId);
+  if (finger !== undefined) send({ touch: "move", finger, ...point(e) });
+});
+function lift(e) {
+  const finger = fingers.get(e.pointerId);
+  if (finger === undefined) return;
+  fingers.delete(e.pointerId);
+  send({ touch: "up", finger, ...point(e) });
+}
+view.addEventListener("pointerup", lift);
+view.addEventListener("pointercancel", lift);
+view.addEventListener("lostpointercapture", lift);
+view.addEventListener("contextmenu", e => e.preventDefault());
+
+// The host screen: any tap returns to CarPlay (the receiver handles it).
+$("host").addEventListener("click", e => {
+  const p = point(e);
+  send({ touch: "down", finger: 0, ...p });
+  send({ touch: "up", finger: 0, ...p });
+});
+
+// Buttons and keys.
+for (const button of document.querySelectorAll("button[data-key]")) {
+  button.addEventListener("click", () => send({ key: button.dataset.key }));
+}
+const keys = { h: "home", home: "home", escape: "back", backspace: "back", s: "siri",
+               " ": "playpause", n: "next", p: "previous" };
+document.addEventListener("keydown", e => {
+  if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.target instanceof HTMLButtonElement && (e.key === " " || e.key === "Enter")) return;
+  if (e.target.closest && e.target.closest("details, pre")) return;
+  const key = keys[e.key.toLowerCase()];
+  if (!key) return;
+  e.preventDefault();
+  send({ key });
+});
+
+// Reconnect the picture if the receiver restarts.
+view.addEventListener("error", () => {
+  setTimeout(() => { view.src = "/stream?t=" + Date.now(); }, 1000);
+});
+
+// ---- Metadata: the receiver pushes the whole document on every change. ----
+// Every value from the phone is set with textContent, never parsed as HTML.
+function show(value) {
+  if (value === null || value === undefined) return "";
+  if (typeof value === "object") return JSON.stringify(value);
+  return String(value);
+}
+function fill(dl, entries) {
+  dl.replaceChildren();
+  for (const [key, value] of entries) {
+    if (value === undefined || value === null || value === "") continue;
+    const dt = document.createElement("dt");
+    dt.textContent = key;
+    const dd = document.createElement("dd");
+    dd.textContent = show(value);
+    dl.append(dt, dd);
+  }
+}
+// Finds the first of several possible field names, looking one level into nested objects
+// (the phone sends partial updates, and field names follow the receiver's typed events).
+function flat(obj, prefix = "") {
+  const out = [];
+  for (const [key, value] of Object.entries(obj || {})) {
+    if (value && typeof value === "object" && !Array.isArray(value)) out.push(...flat(value, prefix + key + "."));
+    else out.push([prefix + key, value]);
+  }
+  return out;
+}
+function clock(ms) {
+  if (typeof ms !== "number" || !isFinite(ms)) return "";
+  const s = Math.floor(ms / 1000);
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+}
+
+// Enums arrive as camelCase strings ("playing", "keepLeft") or objects ({other: 9},
+// {roundaboutExit: 2}).
+function word(value) {
+  if (value === undefined || value === null) return "";
+  if (typeof value === "object") {
+    const [key, inner] = Object.entries(value)[0] || [];
+    return key === "roundaboutExit" ? `roundabout exit ${inner}` : `${key} ${inner}`;
+  }
+  return String(value).replace(/([a-z])([A-Z])/g, "$1 $2").toLowerCase();
+}
+
+let nowPlaying = null;
+// Elapsed time moves on between updates while playing, from when the phone last reported
+// the playback state or a new item. Every document carries the section, also when only
+// another one changed, so the time a document arrives says nothing on its own; and a
+// report can repeat the last one (a track started again at 0 s), which only
+// elapsedTimeReports shows.
+let npReceivedAt = 0, npReported = "";
+function renderNowPlaying(np, artwork) {
+  const item = (np && np.mediaItem) || {};
+  const playback = (np && np.playback) || {};
+  const reported = JSON.stringify([playback, item.persistentIdentifier ?? null,
+    np && np.elapsedTimeReports]);
+  if (reported !== npReported) {
+    npReported = reported;
+    npReceivedAt = Date.now();
+  }
+  nowPlaying = np && (Object.keys(item).length || Object.keys(playback).length) ? np : null;
+  $("np").hidden = !nowPlaying && !artwork;
+  if (!nowPlaying && !artwork) return;
+  $("np-title").textContent = item.title || "Unknown title";
+  $("np-sub").textContent = [item.artist, item.albumTitle].filter(Boolean).join(" — ");
+  $("np-state").textContent = [word(playback.status), playback.appName].filter(Boolean).join(" · ");
+  fill($("np-fields"), flat(np));
+  const art = $("art");
+  if (artwork) {
+    const src = `/artwork?v=${artwork.version}`;
+    if (art.getAttribute("src") !== src) art.src = src;
+    art.hidden = false;
+  } else {
+    art.hidden = true;
+    art.removeAttribute("src");
+  }
+  tick();
+}
+function tick() {
+  const bar = $("np-progress");
+  const duration = nowPlaying && nowPlaying.mediaItem && nowPlaying.mediaItem.durationMs;
+  const playback = (nowPlaying && nowPlaying.playback) || {};
+  let elapsed = playback.elapsedTimeMs;
+  if (typeof duration !== "number" || duration <= 0 || typeof elapsed !== "number") {
+    bar.hidden = true;
+    return;
+  }
+  if (playback.status === "playing") elapsed += Date.now() - npReceivedAt;
+  elapsed = Math.min(elapsed, duration);
+  bar.hidden = false;
+  bar.max = duration;
+  bar.value = elapsed;
+  bar.title = `${clock(elapsed)} / ${clock(duration)}`;
+}
+setInterval(tick, 500);
+
+const UNITS = { meters: "m", kilometers: "km", miles: "mi", yards: "yd", feet: "ft" };
+function distance(display, units) {
+  if (!display) return "";
+  return `${display} ${UNITS[units] || word(units)}`.trim();
+}
+// Direction of the turn in degrees (0 straight on, negative left), from the exit angle when
+// the phone sends one, else from the maneuver type.
+const TURN_ANGLE = { left: -90, right: 90, straight: 0, uTurn: 180, keepLeft: -30,
+  keepRight: 30, sharpLeft: -135, sharpRight: 135, slightLeft: -45, slightRight: 45,
+  offRamp: 30, onRamp: 30, highwayOffRampLeft: -30, highwayOffRampRight: 30,
+  changeHighway: 0, changeHighwayLeft: -30, changeHighwayRight: 30, arrive: 0 };
+function turnAngle(maneuver) {
+  if (typeof maneuver.junctionElementExitAngle === "number") return maneuver.junctionElementExitAngle;
+  const type = maneuver.maneuverType;
+  return typeof type === "string" && type in TURN_ANGLE ? TURN_ANGLE[type] : null;
+}
+function arrow(angle) {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", "-12 -12 24 24");
+  const path = document.createElementNS(ns, "path");
+  path.setAttribute("d", "M0 9 V-6 M-5 -1 L0 -7 L5 -1");
+  path.setAttribute("fill", "none");
+  path.setAttribute("stroke", "currentColor");
+  path.setAttribute("stroke-width", "2.4");
+  path.setAttribute("stroke-linecap", "round");
+  path.setAttribute("stroke-linejoin", "round");
+  path.setAttribute("transform", `rotate(${angle})`);
+  svg.append(path);
+  return svg;
+}
+
+function renderNav(nav) {
+  const route = (nav && nav.route) || {};
+  const maneuvers = (nav && nav.maneuvers) || [];
+  const has = Object.keys(route).length || maneuvers.length;
+  $("nav").hidden = !has;
+  if (!has) return;
+  const next = maneuvers[0] || {};
+  const angle = turnAngle(next);
+  const svg = $("nav-arrow");
+  // `hidden` is an HTML property; on SVG only the attribute works.
+  svg.toggleAttribute("hidden", angle === null);
+  if (angle !== null) svg.firstElementChild.setAttribute("transform", `rotate(${angle})`);
+  $("nav-distance").textContent =
+    distance(route.distanceToNextManeuverDisplay, route.distanceToNextManeuverUnits);
+  const status = route.state && route.state !== "active" ? word(route.state) : "";
+  $("nav-headline").textContent = next.description || next.afterManeuverRoadName ||
+    status || (route.sourceSupportsRouteGuidance === false
+      ? `${route.sourceName || "This app"} sends no turn-by-turn data` : "Route guidance");
+  const lanes = $("lanes");
+  lanes.replaceChildren();
+  for (const lane of (nav.lanes && nav.lanes.lanes) || []) {
+    const angles = lane.directions && lane.directions.length ? lane.directions : [0];
+    const svg = arrow(lane.highlightDirection ?? angles[0]);
+    if (lane.status === 2) svg.classList.add("recommended");
+    lanes.append(svg);
+  }
+  lanes.hidden = !lanes.childElementCount;
+  const eta = typeof route.estimatedTimeOfArrival === "number"
+    ? `arrive ${new Date(route.estimatedTimeOfArrival * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`
+    : "";
+  const remaining = typeof route.timeRemainingToDestination === "number"
+    ? `${Math.round(route.timeRemainingToDestination / 60)} min` : "";
+  $("nav-sub").textContent = [
+    route.destinationName, eta, remaining,
+    distance(route.distanceRemainingDisplay, route.distanceRemainingUnits),
+    status && next.description ? status : "", route.sourceName,
+  ].filter(Boolean).join(" · ");
+  fill($("nav-fields"), flat(route));
+  $("nav-maneuvers").textContent = maneuvers.map(m => JSON.stringify(m)).join("\n");
+}
+
+// Phones send "no route" during a reroute and when the wireless link drops, then carry on,
+// so the last turn stays up this long before the panel clears.
+const NO_ROUTE_HOLD_MS = 3000;
+let shownNav = null, latestNav = null, noRouteTimer = null;
+
+function showNav(nav) {
+  latestNav = nav;
+  const guiding = n => !!(n && n.route && n.route.state !== "noRoute" && (n.maneuvers || []).length);
+  const noRoute = !!(nav && nav.route && nav.route.state === "noRoute");
+  if (noRoute && guiding(shownNav)) {
+    noRouteTimer ??= setTimeout(() => {
+      noRouteTimer = null;
+      shownNav = latestNav;
+      renderNav(latestNav);
+    }, NO_ROUTE_HOLD_MS);
+    return;
+  }
+  clearTimeout(noRouteTimer);
+  noRouteTimer = null;
+  shownNav = nav;
+  renderNav(nav);
+}
+
+function renderCalls(calls) {
+  const list = Array.isArray(calls) ? calls : [];
+  $("call").hidden = !list.length;
+  if (!list.length) return;
+  const first = list[0];
+  $("call-headline").textContent = [first.displayName || first.remoteId || "Unknown caller",
+    word(first.status), word(first.direction)].filter(Boolean).join(" · ");
+  fill($("call-fields"), list.flatMap((call, i) =>
+    flat(call).map(([k, v]) => [list.length > 1 ? `${i + 1}. ${k}` : k, v])));
+}
+
+const ENTITY = { 0: "nobody", 1: "iPhone", 2: "receiver" };
+const RESOURCE = { 1: "Screen", 2: "Main audio" };
+const APP_STATE = { 1: "Siri", 2: "Phone call", 3: "Navigation" };
+const SPEECH = { "-1": "off", 0: "idle", 1: "speaking", 2: "listening" };
+function renderCarPlay(doc) {
+  const rows = [];
+  if (doc.session) rows.push(["Session", `connected ${show(doc.session.peer)}`]);
+  else rows.push(["Session", "No phone connected"]);
+  if (doc.hostScreen && doc.hostScreen.open) rows.push(["Showing", "the receiver's own screen"]);
+  const modes = doc.modes || {};
+  for (const r of modes.resources || []) {
+    rows.push([RESOURCE[r.resourceID] || `Resource ${r.resourceID}`, ENTITY[r.entity] ?? show(r.entity)]);
+  }
+  for (const a of modes.appStates || []) {
+    const name = APP_STATE[a.appStateID] || `App state ${a.appStateID}`;
+    if (a.appStateID === 1) rows.push([name, SPEECH[a.speechMode] ?? show(a.speechMode)]);
+    else rows.push([name, a.entity ? `active on ${ENTITY[a.entity] ?? a.entity}` : "inactive"]);
+  }
+  if (doc.video) rows.push(["Video", show(doc.video.codec)]);
+  for (const [id, stream] of Object.entries(doc.audio || {})) {
+    rows.push([`Audio ${id}`, [stream.type, stream.audioType, stream.format].filter(Boolean).map(show).join(" · ")]);
+  }
+  if (doc.ducking) rows.push(["Ducking", `${show(doc.ducking.volumeDb)} dB`]);
+  fill($("carplay-fields"), rows);
+}
+
+function renderPhone(doc) {
+  const { phone, device, communications, power } = doc;
+  const has = phone || device || communications || power;
+  $("phone").hidden = !has;
+  if (!has) return;
+  fill($("phone-fields"), [
+    ...flat(phone),
+    ...flat(device).map(([k, v]) => [`iAP2 ${k}`, v]),
+    ...flat(communications).map(([k, v]) => [`network ${k}`, v]),
+    ...flat(power).map(([k, v]) => [`power ${k}`, v]),
+  ]);
+}
+
+function renderLog(log) {
+  const box = $("log");
+  if (!log || !log.length) { box.textContent = "Nothing yet"; box.className = "empty"; return; }
+  box.className = "";
+  box.textContent = log.slice().reverse().map(entry => {
+    const time = new Date(entry.timeMs).toLocaleTimeString();
+    let detail = show(entry.detail);
+    if (detail.length > 400) detail = detail.slice(0, 400) + "…";
+    return `${time}  ${entry.source}  ${entry.kind}  ${detail}`;
+  }).join("\n");
+}
+
+function render(doc) {
+  const host = doc.hostScreen;
+  $("host").hidden = !(host && host.open);
+  $("host-label").textContent = (host && host.label) || "";
+  renderNowPlaying(doc.nowPlaying, doc.artwork);
+  showNav(doc.navigation);
+  renderCalls(doc.calls);
+  renderCarPlay(doc);
+  renderPhone(doc);
+  renderLog(doc.log);
+  $("raw").textContent = JSON.stringify(doc, null, 2);
+}
+
+const events = new EventSource("/events");
+events.onmessage = e => {
+  try { render(JSON.parse(e.data)); } catch (err) { statusLine.textContent = `Bad metadata: ${err.message}`; }
+};
+</script>
+</html>

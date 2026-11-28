@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The window behind the app's screens while it starts: the top of the home screen's
+         dark backdrop (docs/design/ui.md 1.2). The palette is in ui/Theme.kt. -->
+    <color name="background">#070C18</color>
+    <color name="icon_background">#1F5FCC</color>
+    <color name="icon_foreground">#FFFFFF</color>
+</resources>

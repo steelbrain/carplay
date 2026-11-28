@@ -1,0 +1,53 @@
+[package]
+name = "carplay-media"
+description = "Video decode and display, audio playback and capture, and touch input for the head unit UI."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+build = "build.rs"
+
+[features]
+# For the single-file release (packaging/build-release.sh): SDL2, libavcodec, libavutil and
+# libopus are linked statically from the prefix that PKG_CONFIG_PATH points at
+# (packaging/build-deps.sh builds one; SDL from the source in sdl2-sys, with a fix to its
+# PulseAudio driver), SDL's X11, Wayland, KMSDRM, ALSA, PulseAudio and PipeWire backends
+# loaded with dlopen at run time. sdl2-sys links SDL; build.rs links the rest. No effect
+# off Linux.
+vendored = ["sdl2/static-link", "sdl2/use-pkgconfig"]
+
+[dependencies]
+bytes.workspace = true
+carplay-ui.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+
+# SDL2 is linked dynamically (system libSDL2, which may be sdl2-compat over SDL3) unless the
+# `vendored` feature is on. libavcodec/libavutil are linked by build.rs through the C shim
+# in csrc/.
+[target.'cfg(target_os = "linux")'.dependencies]
+sdl2 = "0.39"
+tracing.workspace = true
+
+# The Android app paints the home screen with OpenGL ES through egui_glow (`android_gl`), on
+# the GL thread of its GLSurfaceView; libEGL and libGLESv3 come with every Android device.
+[target.'cfg(target_os = "android")'.dependencies]
+egui_glow = { version = "0.37", default-features = false }
+libc = "0.2"
+
+[target.'cfg(target_os = "linux")'.dev-dependencies]
+png = "0.18"
+tracing-subscriber.workspace = true
+
+# Only used on Linux; build.rs returns early on other targets.
+[build-dependencies]
+cc = "1"
+pkg-config = "0.3"
+
+[[test]]
+name = "sdl_backends"
+harness = false
+
+[lints]
+workspace = true

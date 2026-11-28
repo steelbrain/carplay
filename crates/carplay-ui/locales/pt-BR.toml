@@ -1,0 +1,711 @@
+# Português (Brasil) (pt-BR): the words of the receiver's screens, translated from en.toml, whose
+# header explains the format. This file is rewritten from en.toml when English
+# changes (`sync_catalogs` in crates/carplay-ui/src/i18n/tests.rs), keeping the
+# translations: the notes above the messages are en.toml's, and notes of your own
+# here would not survive.
+
+same-as-english = ["keyboard.shift", "settings.screen.full-hd", "settings.screen.hd"]
+
+[button]
+# Buttons say what they do. They are short: most sit side by side or beside a page title.
+quit = "Sair"
+# Opens pairing for 3 minutes; also the main page's title then (main.pairing.title).
+pair = "Emparelhar novo iPhone"
+# Shown while CarPlay runs and this screen was opened from CarPlay's dock.
+back-to-carplay = "Voltar ao CarPlay"
+disconnect = "Desconectar"
+save = "Salvar"
+# Ends typing the name (also the keyboard's Done key).
+done = "OK"
+# Goes back one page.
+back = "Voltar"
+# On one paired iPhone's page; it asks first (phone.forget.confirm).
+forget-phone = "Esquecer este iPhone"
+# Confirms forgetting the iPhone.
+forget = "Esquecer"
+cancel = "Cancelar"
+# Fixes the problems the receiver can fix by itself (it may ask for the computer's password).
+fix = "Corrigir"
+# Shows and hides a problem's technical details.
+details = "Detalhes"
+hide-details = "Ocultar detalhes"
+
+[main.starting]
+# Under the status line (status.*) while the receiver starts.
+wait = "Aguarde um momento."
+# The same, while a problem shows above it.
+fix = "Corrija o problema acima para continuar."
+
+[main.stopped]
+# The receiver stopped for a problem shown above (finding.cannot-start.*).
+title = "O CarPlay não pode iniciar"
+detail = "Corrija o problema acima e inicie o CarPlay de novo."
+
+[main.no-phone]
+# No iPhone has paired yet.
+title = "Nenhum iPhone emparelhado ainda"
+detail = "Pressione *Emparelhar novo iPhone* e siga as etapas nesta tela."
+
+[main.waiting]
+# iPhones have paired; none is connected.
+title = "Aguardando seu iPhone"
+detail = "O CarPlay inicia sozinho quando um iPhone emparelhado estiver por perto, com Bluetooth e Wi-Fi ativados. Pode levar até meio minuto."
+# The same, when this device's Bluetooth does not work.
+no-bluetooth = "O Bluetooth não está funcionando, então não é possível emparelhar novos iPhones. iPhones que já se conectaram antes ainda podem se conectar por Wi-Fi."
+
+[main.pair-window.minutes]
+# Under "Pair a new iPhone": how long pairing stays open after it is pressed, {count}
+# minutes. "This car" is the device the receiver runs on; .tv says "this TV".
+car = { one = "Novos iPhones podem encontrar este carro por apenas {count} minuto após você pressionar o botão.", other = "Novos iPhones podem encontrar este carro por apenas {count} minutos após você pressionar o botão." }
+tv = { one = "Novos iPhones podem encontrar esta TV por apenas {count} minuto após você pressionar o botão.", other = "Novos iPhones podem encontrar esta TV por apenas {count} minutos após você pressionar o botão." }
+
+[main.pair-window.seconds]
+# The same, when the time is not whole minutes: {count} seconds.
+car = { one = "Novos iPhones podem encontrar este carro por apenas {count} segundo após você pressionar o botão.", other = "Novos iPhones podem encontrar este carro por apenas {count} segundos após você pressionar o botão." }
+tv = { one = "Novos iPhones podem encontrar esta TV por apenas {count} segundo após você pressionar o botão.", other = "Novos iPhones podem encontrar esta TV por apenas {count} segundos após você pressionar o botão." }
+
+[main.pairing]
+# The title while iPhones can pair: on first run, with no iPhone paired yet.
+title-first = "Configurar o CarPlay"
+# The same, once an iPhone has paired before.
+title = "Emparelhar novo iPhone"
+# Under the pairing steps: {name} is the name the iPhone lists under Available Cars.
+not-found = "Não está vendo “{name}”?"
+not-found-help = "Aguarde alguns segundos com essa tela aberta ou procure em *Ajustes* > *Bluetooth*."
+
+[main.ready]
+# The card beside the pairing steps, with the countdown.
+title = "Pronto para emparelhar"
+# {name}: the name iPhones list while they pair.
+timed = "iPhones por perto podem encontrar “{name}” até o tempo acabar."
+# The same on first run, when pairing stays open.
+untimed = "iPhones por perto podem encontrar “{name}” até que um deles se conecte."
+
+[main.code]
+# The title while the iPhone shows a pairing code.
+title = "Confira o código"
+# Above the six-digit code.
+label = "Código de emparelhamento"
+confirm = "Verifique se seu iPhone mostra o mesmo código e toque em *Emparelhar* nele."
+
+[main.code.confirm-here]
+# Android, where its own dialog asks to confirm the code on this device too.
+car = "Primeiro, toque em *Parear* neste carro. Depois, verifique se seu iPhone mostra o mesmo código e toque em *Emparelhar* nele."
+tv = "Primeiro, toque em *Parear* nesta TV. Depois, verifique se seu iPhone mostra o mesmo código e toque em *Emparelhar* nele."
+
+[main.connecting]
+# The title while an iPhone that paired or was reached sets up CarPlay.
+title = "Conectando ao seu iPhone"
+# The same with the iPhone's name, {phone}.
+title-named = "Conectando a {phone}"
+# Under the title when an iPhone that paired before connects again: it asks nothing, so
+# no pairing steps are shown.
+reconnecting = "O iPhone está configurando o CarPlay por Wi-Fi. O CarPlay aparece aqui quando estiver pronto."
+
+[main.paired]
+# The card beside the steps while the iPhone sets up CarPlay.
+title = "Emparelhado"
+detail = "Seu iPhone está configurando o CarPlay por Wi-Fi. O CarPlay aparece nesta tela quando estiver pronto."
+
+[main.carplay]
+# CarPlay runs, and this screen was opened from CarPlay's dock. {phone}: the iPhone's name.
+title = "CarPlay em execução"
+connected = "{phone} está conectado."
+disconnect-note = "Desconectar encerra o CarPlay. O iPhone continua emparelhado."
+
+[main.carplay-starting]
+# CarPlay has started, and its picture has not arrived yet.
+title = "Iniciando o CarPlay"
+detail = "{phone} está conectado. O CarPlay aparece aqui em instantes."
+
+[main.phones]
+# The list of paired iPhones on the main page.
+title = "iPhones emparelhados"
+none = "Nenhum ainda. Os iPhones que você emparelhar aparecem aqui."
+# Under the name of the iPhone CarPlay runs with.
+connected = "Conectado"
+
+[guide]
+# The pairing steps, numbered 1 to 5. Write the iPhone's labels as iOS shows them in your
+# language (Settings, General, CarPlay, Available Cars, Pair, Connect to CarPlay, Connect).
+turn-on = "Ative o *Bluetooth* e o *Wi-Fi* no seu iPhone."
+open-settings = "Acesse *Ajustes* > *Geral* > *CarPlay*."
+# {name}: the name the iPhone lists under Available Cars.
+tap-name = "Toque em *“{name}”* em *Carros Disponíveis*."
+check-code = "Confira o código e toque em *Emparelhar*."
+# After Pair, the iPhone shows a card titled Connect to CarPlay; its button Connect starts
+# CarPlay (iOS 26 and later).
+connect = "Quando *Conectar ao CarPlay* aparecer, toque em *Conectar*."
+
+[settings]
+# The page title, and the button that opens the page.
+title = "Ajustes"
+# Beside the page title once a change would restart Wi-Fi and Bluetooth.
+restart-note = "Salvar reinicia o Wi-Fi e o Bluetooth."
+# The same while CarPlay runs.
+restart-note-carplay = "Salvar reinicia o Wi-Fi e o Bluetooth, o que desconecta o CarPlay."
+
+[settings.name]
+# The receiver's name: the row, and the title of the page that edits it.
+title = "Nome"
+# Under the field, when the name is empty or only spaces.
+empty = "Digite pelo menos uma letra ou número."
+# Under the field, when the name has more than {count} characters.
+too-many = { one = "Use no máximo {count} caractere.", other = "Use no máximo {count} caracteres." }
+# Under the field, when the name has at most 32 characters but more than 32 bytes: letters
+# outside ASCII take two to four bytes each (Chinese and Japanese characters three).
+too-long = "Muito longo: letras acentuadas e símbolos contam como dois ou mais caracteres."
+
+[settings.name.explanation]
+# Under the Name row.
+car = "O nome deste carro nos iPhones."
+tv = "O nome desta TV nos iPhones."
+
+[settings.name.help]
+# Under the field while the name is fine. {count}: the most characters it may have.
+car = { one = "Os iPhones mostram este nome para este carro. Até {count} caractere.", other = "Os iPhones mostram este nome para este carro. Até {count} caracteres." }
+tv = { one = "Os iPhones mostram este nome para esta TV. Até {count} caractere.", other = "Os iPhones mostram este nome para esta TV. Até {count} caracteres." }
+
+[settings.screen]
+# The size CarPlay draws its picture at: the row, and the title of its page.
+title = "Tamanho da tela"
+explanation = "O tamanho da imagem do CarPlay."
+# At the top of the Screen size page.
+page-explanation = "Automático funciona na maioria das telas. Para escolher, selecione o tamanho desta tela."
+# The first choice: the receiver picks the size.
+automatic = "Automático"
+# Under Automatic, before the receiver has picked a size.
+picks = "Escolhe o tamanho para você"
+# Under Automatic: the size the receiver picked, {width} by {height} pixels.
+size-now = "{width} × {height} agora"
+# Under a size that is this screen's own, {width} by {height} pixels.
+size-this-screen = "{width} × {height} · esta tela"
+# The sizes by name, each with its pixels under it: 800 × 480, 1024 × 600, 1280 × 480,
+# 1280 × 720, 1920 × 720, 1920 × 1080, and any other.
+small = "Pequeno"
+medium = "Médio"
+wide = "Largo"
+hd = "HD"
+extra-wide = "Extralargo"
+full-hd = "Full HD"
+custom = "Personalizado"
+
+[settings.platform]
+# The row that opens the platform's own page, on Android: what the device supports, and
+# the log.
+device-report = "Relatório do dispositivo"
+explanation = "O que este dispositivo suporta e o registro."
+
+[settings.restart]
+# The row above Quit (settings.quit), on every device, also where Quit is not offered. It
+# stops the receiver and starts it again: on Linux the window closes and opens again; on
+# Android the app stays open. Then the receiver calls its paired iPhones again, so one that
+# was connected comes back with nothing to do on it.
+title = "Reiniciar"
+explanation = "Encerra o CarPlay e o inicia de novo. Um iPhone conectado se reconecta sozinho."
+
+[settings.quit]
+# The last row of Settings where the window has no other way to close. The explanation
+# holds on Linux, where the window closes, and on Android, where the app closes and
+# stays closed when the device restarts.
+title = "Sair"
+explanation = "Encerra o CarPlay até você iniciá-lo de novo."
+
+[phone]
+# The page of one paired iPhone, titled with its name. Beside the title while it runs
+# CarPlay.
+connected-now = "Conectado agora"
+# Under the card. {address}: the iPhone's Bluetooth address (AA:BB:CC:DD:EE:FF).
+address = "Endereço Bluetooth {address}"
+# Asked before forgetting. {phone}: the iPhone's name.
+confirm = "Esquecer {phone}?"
+
+[phone.forget]
+# The card's title.
+title = "Esquecer este iPhone"
+
+[phone.forget.explanation]
+# What Forget does. {receiver}: the receiver's name as the iPhone lists it in Settings >
+# General > CarPlay.
+car = "Este carro vai esquecer o iPhone. Para voltar a usar o CarPlay com ele, emparelhe-o de novo. No iPhone, remova também “{receiver}” em *Ajustes* > *Geral* > *CarPlay*."
+tv = "Esta TV vai esquecer o iPhone. Para voltar a usar o CarPlay com ele, emparelhe-o de novo. No iPhone, remova também “{receiver}” em *Ajustes* > *Geral* > *CarPlay*."
+
+[phone.forget.explanation-connected]
+# The same, while the iPhone runs CarPlay.
+car = "Este carro vai esquecer o iPhone. Para voltar a usar o CarPlay com ele, emparelhe-o de novo. Antes, o CarPlay será encerrado. No iPhone, remova também “{receiver}” em *Ajustes* > *Geral* > *CarPlay*."
+tv = "Esta TV vai esquecer o iPhone. Para voltar a usar o CarPlay com ele, emparelhe-o de novo. Antes, o CarPlay será encerrado. No iPhone, remova também “{receiver}” em *Ajustes* > *Geral* > *CarPlay*."
+
+[problems]
+# The page that lists every problem.
+title = "Problemas"
+# On the problem banner of the main page: how many more problems the list has.
+more = { one = "mais {count}", other = "mais {count}" }
+
+[keyboard]
+# Keys of the on-screen keyboard (its letters are the English QWERTY ones).
+shift = "Shift"
+delete = "Apagar"
+space = "Espaço"
+
+[settings.language]
+# The Language row of Settings, and the title of the page it opens.
+title = "Idioma"
+# Under the row's title.
+explanation = "O idioma destas telas."
+# The row's value with Automatic chosen: {language} is the system language's own name
+# (English, 简体中文, Français, ...).
+automatic-value = "Automático ({language})"
+# The first choice on the Language page: the system's language.
+automatic = "Automático"
+
+[status]
+# The main status line while the receiver starts, restarts or stops: a few words, no full
+# stop.
+starting = "Iniciando"
+restarting-wifi = "Reiniciando o Wi-Fi"
+starting-own-wifi = "Iniciando o Wi-Fi do CarPlay"
+saving-settings = "Salvando os ajustes"
+stopping = "Encerrando"
+setup-done = "Configuração concluída, reiniciando"
+cannot-start-yet = "O CarPlay ainda não pode iniciar"
+fixing = "Corrigindo o problema"
+# Android: the receiver is stopped, and the problem above it (android.finding.stopped) has
+# Fix to start it.
+not-running = "O CarPlay não está em execução"
+
+# Problems the receiver finds on Linux. Each has a title of a few words, then a detail:
+# what the problem stops, and what to do. "Fix" and "Details" in a detail are the problem's
+# buttons: use the words of button.fix and button.details. A title or detail ending in
+# "-fix" is the one shown when the Fix button can fix the problem.
+
+# Problems that stop the receiver before it starts; only Quit is left.
+[finding.cannot-start.settings-file]
+title = "Não é possível ler o arquivo de ajustes do CarPlay"
+detail = "Veja o arquivo e a linha em Detalhes. Remover o arquivo também resolve: o CarPlay não precisa dele."
+
+[finding.cannot-start.preview]
+# The page that shows the receiver's screen in a web browser (`carplay run --preview`).
+title = "Não é possível iniciar a página de prévia"
+detail = "Outro programa pode estar usando o mesmo endereço. Veja o motivo em Detalhes."
+
+[finding.cannot-start.identity]
+# MFi: Apple's accessory authentication; the identity is its certificate and key.
+title = "Não é possível carregar a identidade MFi do CarPlay"
+detail = "Os iPhones precisam dela para se conectar. Veja o que falhou em Detalhes."
+
+[finding.cannot-start.state]
+title = "Não é possível abrir os dados salvos do CarPlay"
+detail = "Ali ficam os iPhones emparelhados e a senha do Wi-Fi. Veja a pasta em Detalhes."
+
+[finding.cannot-start.already-running]
+# Another copy of the receiver runs on this computer (as the same user).
+title = "O CarPlay já está em execução"
+detail = "Outro CarPlay está em execução neste computador, e só um pode ser executado por vez. Veja o ID do processo em Detalhes."
+
+[finding.cannot-start.wifi-address]
+title = "Não é possível ler o endereço do adaptador Wi-Fi"
+detail = "O nome da rede Wi-Fi do CarPlay vem desse endereço. Veja qual é o adaptador em Detalhes."
+
+[finding.cannot-start.general]
+title = "O CarPlay não pode iniciar"
+detail = "Veja o motivo em Detalhes."
+
+[finding.development-identity]
+title = "Esta é uma versão de teste"
+detail = "Os iPhones não se conectam a ela. Instale uma versão completa do CarPlay."
+
+[finding.settings-not-saved]
+title = "Os ajustes não foram salvos"
+detail = "Nada mudou. Veja o motivo em Detalhes."
+
+[finding.network-failed]
+title = "O Wi-Fi do CarPlay não iniciou"
+# With other problems on the list that keep it from starting.
+detail-blocked = "Ele inicia sozinho quando os outros problemas desta lista forem corrigidos."
+detail-seconds = { one = "O CarPlay tenta de novo em {count} segundo. Se o problema continuar, veja o motivo em Detalhes.", other = "O CarPlay tenta de novo em {count} segundos. Se o problema continuar, veja o motivo em Detalhes." }
+detail-minutes = { one = "O CarPlay tenta de novo em {count} minuto. Se o problema continuar, veja o motivo em Detalhes.", other = "O CarPlay tenta de novo em {count} minutos. Se o problema continuar, veja o motivo em Detalhes." }
+
+[finding.setup-in-terminal]
+title = "Conclua a configuração em um terminal"
+detail = "Esta tela não pode pedir sua senha. Execute em um terminal o comando mostrado em Detalhes; o CarPlay reinicia sozinho quando o comando terminar."
+
+[finding.setup-failed]
+title = "A configuração não terminou"
+detail = "Pressione Corrigir para tentar de novo."
+
+[finding.own-network-failed]
+title = "O CarPlay usa a rede deste computador"
+# {network}: the name of the Wi-Fi network this computer is on.
+detail-network = "A rede própria do CarPlay não iniciou. Seu iPhone precisa já estar conectado a “{network}”, e essa rede precisa permitir que os dispositivos se comuniquem entre si."
+detail = "A rede própria do CarPlay não iniciou. Seu iPhone precisa estar na mesma rede que este computador, e essa rede precisa permitir que os dispositivos se comuniquem entre si."
+
+[finding.bluetooth-unavailable]
+title = "O Bluetooth não está funcionando"
+detail = "Não é possível emparelhar novos iPhones. iPhones que já se conectaram antes ainda podem se conectar por Wi-Fi."
+
+[finding.shared-network-no-connection]
+title = "Seu iPhone não se conectou"
+detail = "Ele precisa estar na mesma rede Wi-Fi que este computador, e essa rede precisa permitir que os dispositivos se comuniquem entre si."
+# This computer was not connected to its network when the iPhone was sent there.
+detail-away = "Este computador não está conectado à rede agora. Assim que ele se reconectar, seu iPhone será enviado para ela de novo."
+# This computer's address on its network changed after the iPhone was sent to the old one.
+detail-readdressed = "O endereço deste computador na rede mudou enquanto seu iPhone se conectava. Na próxima conexão, seu iPhone será enviado ao novo endereço."
+
+[finding.shared-network-not-shared]
+# On a network this computer shares with the iPhone: the iPhone was asked which Wi-Fi network
+# to join and named none (its user declined, or did not answer in time). *Bluetooth* is the
+# iPhone's setting of that name; turning it off and on again connects anew, and the new
+# connection asks again.
+title = "Seu iPhone não compartilhou a rede Wi-Fi"
+detail = "Este computador não sabe em qual rede Wi-Fi seu iPhone deve entrar. Para que a pergunta apareça de novo, desative e reative o *Bluetooth* no seu iPhone. Se seu iPhone pedir para compartilhar a rede Wi-Fi, permita. Ou indique a rede no arquivo de ajustes do CarPlay; veja como em Detalhes."
+# The same, but the iPhone named its network, and CarPlay can't use that one (an open
+# network, say). Details says why in English.
+title-unusable = "O CarPlay não pode usar a rede Wi-Fi do seu iPhone"
+# {network}: the name of the Wi-Fi network the iPhone named.
+detail-unusable = "Seu iPhone compartilhou “{network}”, mas o CarPlay não funciona nessa rede. Veja em Detalhes o motivo e o que mudar."
+
+# Problems `carplay check` finds, in plain words.
+[finding.restart]
+title-again = "O CarPlay ainda não consegue usar as permissões"
+detail-again = "Ele reiniciou após a configuração, mas o ambiente em que é executado as bloqueia. Pode ser um sandbox, um depurador ou um contêiner. Abra o CarPlay fora dele. Veja as causas em Detalhes."
+title = "Reinicie o CarPlay para concluir a configuração"
+detail = "A configuração foi concluída. Feche o CarPlay e abra-o de novo para usá-lo."
+
+[finding.needs-setup]
+title = "O CarPlay precisa de uma configuração inicial"
+detail = "Ele precisa de permissão para criar a própria rede Wi-Fi. Pressione Corrigir e digite a senha deste computador."
+
+[finding.group]
+title = "A configuração precisa ser concluída"
+detail = "Este usuário ainda não pode criar a rede Wi-Fi do CarPlay. Pressione Corrigir para permitir."
+
+[finding.nosuid]
+title = "O CarPlay não pode obter permissões nesta pasta"
+detail = "O disco em que ele está não permite isso. Mova o CarPlay para outra pasta, como sua pasta pessoal, e abra-o de lá. Veja o motivo em Detalhes."
+
+[finding.permissions-shared]
+title = "A configuração não foi concluída"
+detail-fix = "O CarPlay funciona, mas não consegue abrir o firewall deste computador para iPhones nem aparecer como carro no Bluetooth. Pressione Corrigir para concluir a configuração."
+detail = "O CarPlay funciona, mas não consegue abrir o firewall deste computador para iPhones nem aparecer como carro no Bluetooth. Feche o CarPlay e abra-o de novo para concluir a configuração."
+
+[finding.identity]
+title = "Esta cópia do CarPlay não consegue se identificar"
+detail = "Os iPhones não se conectam sem isso. Veja o motivo em Detalhes."
+
+[finding.key-file-mode]
+title = "Um arquivo de chave privada não está protegido"
+detail = "Outros usuários deste computador podem lê-lo. Veja o comando que corrige isso em Detalhes."
+
+[finding.state]
+title = "Não é possível ler os emparelhamentos salvos"
+detail = "O CarPlay não pode iniciar até que eles possam ser lidos. Veja o motivo em Detalhes."
+
+[finding.wifi]
+title = "Nenhum adaptador Wi-Fi utilizável"
+detail = "O CarPlay precisa de um adaptador Wi-Fi capaz de criar a própria rede. Conecte um; o CarPlay verifica de novo a cada poucos segundos. Veja o que falta em Detalhes."
+
+[finding.ap-program]
+title = "Falta um componente de Wi-Fi"
+detail = "O CarPlay precisa dele para criar a própria rede Wi-Fi. Veja como instalá-lo em Detalhes."
+
+[finding.rfkill-wifi]
+title-fix = "O Wi-Fi está desativado"
+detail-fix = "O CarPlay precisa do Wi-Fi. Pressione Corrigir para ativá-lo."
+title = "O Wi-Fi está desligado"
+detail = "O CarPlay precisa do Wi-Fi. Ligue-o com o interruptor ou a tecla de rede sem fio deste computador."
+
+[finding.network-fallback]
+title = "O CarPlay usa a rede deste computador"
+detail = "Seu iPhone precisa estar na mesma rede, e essa rede precisa permitir que os dispositivos se comuniquem entre si. Veja em Detalhes por que o CarPlay não pode criar a própria rede."
+
+[finding.shared-network]
+title = "Não é possível usar a rede deste computador"
+detail = "O CarPlay precisa de uma rede Wi-Fi com senha e cujos dispositivos possam se comunicar entre si. Veja o que falta em Detalhes."
+
+[finding.networkmanager]
+title = "O CarPlay ainda não pode usar o Wi-Fi"
+detail = "O gerenciador de rede deste computador não o libera. Pressione Corrigir para permitir."
+
+[finding.networkmanager-udev]
+title = "O CarPlay pode perder o Wi-Fi"
+detail = "O gerenciador de rede deste computador pode assumir o Wi-Fi do CarPlay. Pressione Corrigir para evitar isso."
+
+[finding.firewalld]
+title = "O firewall pode bloquear iPhones"
+detail = "Pressione Corrigir para deixar os iPhones passarem pelo firewall deste computador."
+
+[finding.nftables]
+title = "As regras de firewall deste computador podem bloquear iPhones"
+detail = "O CarPlay não pode alterar essas regras sozinho. Veja em Detalhes o que elas precisam permitir."
+
+[finding.xtables-lock]
+title = "Não é possível abrir o firewall para iPhones"
+detail = "Pressione Corrigir para permitir."
+
+[finding.rfkill-bluetooth]
+title-fix = "O Bluetooth está desativado"
+detail-fix = "Não é possível emparelhar novos iPhones. Pressione Corrigir para ativá-lo."
+title = "O Bluetooth está desligado"
+detail = "Não é possível emparelhar novos iPhones. Ligue-o com o interruptor ou a tecla de rede sem fio deste computador."
+
+[finding.bluetooth-adapter]
+title = "Nenhum adaptador Bluetooth encontrado"
+detail = "Sem um, não é possível emparelhar novos iPhones. iPhones que já se conectaram antes ainda podem se conectar por Wi-Fi."
+
+[finding.bluetoothd]
+title-fix = "O Bluetooth não está em execução"
+detail-fix = "Não é possível emparelhar novos iPhones. Pressione Corrigir para iniciá-lo."
+title = "Falta o software de Bluetooth"
+detail = "Não é possível emparelhar novos iPhones. Veja como instalá-lo em Detalhes."
+
+[finding.btmgmt]
+title = "Falta uma ferramenta de Bluetooth"
+detail = "Sem ela, os iPhones não mostram um ícone de carro para o CarPlay na lista do Bluetooth. Veja como instalá-la em Detalhes."
+
+[finding.console-access]
+title = "Sem acesso à tela e ao toque"
+detail-fix = "O CarPlay precisa dele para exibir a imagem sem uma área de trabalho. Pressione Corrigir, depois encerre a sessão e entre de novo."
+detail = "O acesso foi concedido. Encerre a sessão e entre de novo para usá-lo."
+
+[finding.audio-root]
+title = "O som pode tocar no lugar errado"
+detail = "O CarPlay está sendo executado como administrador. Após a configuração, execute-o com seu próprio usuário."
+
+# Problems the Android app finds (a head unit, a phone or tablet standing in for one, or a
+# TV), shown on the same screen as the problems above, with the same buttons: "Fix" and
+# "Details" are button.fix and button.details. *Allow* and *Allow all the time* are the
+# buttons of Android's own permission dialog, and "Nearby devices", "Location" and "display
+# over other apps" Android's names for its permissions: write them as Android shows them in
+# your language. *Settings*, *Bluetooth*, *Wi-Fi* and *Forget This Device* are the iPhone's.
+[android.finding.stopped]
+# The receiver is not running; Fix starts it.
+title = "O CarPlay não está em execução"
+# It stopped for an error (under Details).
+detail-error = "Ele parou por causa de um problema. Pressione Corrigir para iniciá-lo de novo."
+# It was stopped, or has not started yet.
+detail = "Pressione Corrigir para iniciá-lo."
+
+[android.finding.test-build]
+# A build with the development identity, which iPhones refuse. MFi: Apple's accessory
+# authentication; the identity is its certificate and key.
+title = "Esta versão não se conecta a iPhones"
+detail = "Ela foi criada sem uma identidade MFi licenciada, e os iPhones recusam a identidade substituta que ela usa."
+
+[android.finding.no-bluetooth]
+title = "Este dispositivo não tem Bluetooth"
+detail = "Não é possível emparelhar novos iPhones. iPhones que já se conectaram antes ainda podem se conectar por Wi-Fi."
+
+[android.finding.nearby]
+# Android's "Nearby devices" permission (Bluetooth and Wi-Fi Direct) is not granted.
+title = "Sem acesso a Dispositivos por perto"
+detail = "Sem essa permissão, não é possível emparelhar nem conectar seu iPhone. Pressione Corrigir e escolha *Permitir*."
+
+[android.finding.bluetooth-off]
+title = "O Bluetooth está desativado"
+detail = "Ele é necessário para emparelhar seu iPhone e iniciar o CarPlay. Pressione Corrigir para ativá-lo."
+
+[android.finding.pair-again]
+# A paired iPhone lost its pairing (it was forgotten on the iPhone), so this device stopped
+# calling it. {phone}: the iPhone's name.
+title = "Emparelhe “{phone}” de novo"
+# The same for {count} iPhones (2 or more).
+title-count = { one = "Emparelhe {count} iPhone de novo", other = "Emparelhe {count} iPhones de novo" }
+
+[android.finding.pair-again.detail]
+# Under either title: {count} (not shown) is how many iPhones need to pair again and picks
+# the form. *Pair a new iPhone* is this screen's button (button.pair): use its words.
+car = { one = "O emparelhamento com este carro foi removido do iPhone, então o carro parou de se conectar a ele. Pressione *Emparelhar novo iPhone* para emparelhá-lo de novo.", other = "O emparelhamento com este carro foi removido desses iPhones, então o carro parou de se conectar a eles. Pressione *Emparelhar novo iPhone* para emparelhar cada um de novo." }
+tv = { one = "O emparelhamento com esta TV foi removido do iPhone, então a TV parou de se conectar a ele. Pressione *Emparelhar novo iPhone* para emparelhá-lo de novo.", other = "O emparelhamento com esta TV foi removido desses iPhones, então a TV parou de se conectar a eles. Pressione *Emparelhar novo iPhone* para emparelhar cada um de novo." }
+
+[android.finding.pairing-failed]
+# Pairing a new iPhone ended without a pairing. {phone}: the iPhone's name.
+title-named = "“{phone}” não foi emparelhado"
+# The same when the iPhone's name is not known.
+title = "Seu iPhone não foi emparelhado"
+
+[android.finding.pairing-failed.detail]
+# {name}: what the iPhone lists this device as under Settings > Bluetooth. "The info button"
+# is the round (i) beside it; *Forget This Device* is the iPhone's button on that page, and
+# the last *Pair* the button of Android's pairing dialog on this device.
+car = "No iPhone, acesse *Ajustes* > *Bluetooth* e, se “{name}” estiver na lista, toque no botão Informações ao lado e depois em *Esquecer Este Dispositivo*. Em seguida, emparelhe o iPhone de novo e, quando o código aparecer, toque primeiro em *Parear* neste carro."
+tv = "No iPhone, acesse *Ajustes* > *Bluetooth* e, se “{name}” estiver na lista, toque no botão Informações ao lado e depois em *Esquecer Este Dispositivo*. Em seguida, emparelhe o iPhone de novo e, quando o código aparecer, toque primeiro em *Parear* nesta TV."
+
+[android.finding.location]
+# Android's location permission is not granted.
+title = "Sem acesso à localização"
+# On a TV, which sends the iPhone to the home network: Android shows that network's name
+# only to apps with location access.
+detail-home-network = "Sem esse acesso, o Android não mostra o nome da rede de casa. Pressione Corrigir e permita o acesso à localização."
+# Elsewhere: Android 10 to 12 create the receiver's own Wi-Fi network only with it.
+detail-own-network = "Sem esse acesso, o Android não deixa este dispositivo criar a própria rede Wi-Fi. Pressione Corrigir e permita o acesso à localização."
+
+[android.finding.location-off]
+# Android's location setting (the switch, not the permission) is off.
+title = "A localização está desativada"
+detail = "Sem ela, o Android não deixa este dispositivo criar a própria rede Wi-Fi. Pressione Corrigir para ativá-la."
+
+[android.finding.background-location]
+# Android 10 to 12: started at power-on, the receiver needs location access "all the time".
+title = "O CarPlay não pode iniciar o Wi-Fi ao ligar"
+detail = "Do Android 10 ao 12, isso só é permitido com acesso à localização o tempo todo. Pressione Corrigir e escolha *Permitir o tempo todo*."
+
+[android.finding.wifi]
+title = "O Wi-Fi do CarPlay não iniciou"
+detail = "Seu iPhone precisa dele para mostrar o CarPlay. Pressione Corrigir para tentar de novo."
+
+[android.finding.bonjour]
+# Announcing the receiver on Wi-Fi (Bonjour) failed.
+title = "iPhones não encontram o CarPlay no Wi-Fi"
+detail = "Talvez os iPhones emparelhados não se reconectem sozinhos. Pressione Corrigir para tentar de novo."
+
+[android.finding.network]
+# On a home network this device shares with the iPhone: the iPhone was sent to it and did
+# not connect over it.
+title = "Seu iPhone não entrou na rede"
+# {network}: that network's name.
+detail-network = "Ele também precisa estar conectado a “{network}”. Redes de convidados e roteadores que isolam os dispositivos não funcionam."
+
+[android.finding.network.detail]
+# The same when the network's name is not known.
+car = "Ele também precisa estar na rede deste carro. Redes de convidados e roteadores que isolam os dispositivos não funcionam."
+tv = "Ele também precisa estar na rede desta TV. Redes de convidados e roteadores que isolam os dispositivos não funcionam."
+
+[android.finding.shared-network-not-shared.detail]
+# On a home network this device shares with the iPhone: the iPhone was asked which Wi-Fi
+# network to join and named none, and Android does not show this device's (on Ethernet, or
+# without location access). Under finding.shared-network-not-shared.title. *Bluetooth* is the
+# iPhone's setting; turning it off and on again connects anew, and the new connection asks
+# again. The app then also asks for the network's name in a dialog of its own
+# (android.home-network).
+car = "Este carro não sabe em qual rede Wi-Fi seu iPhone deve entrar. Para que a pergunta apareça de novo, desative e reative o *Bluetooth* no seu iPhone. Se seu iPhone pedir para compartilhar a rede Wi-Fi, permita. Ou digite o nome da rede quando este carro pedir."
+tv = "Esta TV não sabe em qual rede Wi-Fi seu iPhone deve entrar. Para que a pergunta apareça de novo, desative e reative o *Bluetooth* no seu iPhone. Se seu iPhone pedir para compartilhar a rede Wi-Fi, permita. Ou digite o nome da rede quando esta TV pedir."
+
+[android.finding.phone-wifi]
+# On a home network: the iPhone asks its user whether to share the Wi-Fi network (iOS's
+# own prompt, whose button is *Allow*).
+title = "Seu iPhone pede para compartilhar o Wi-Fi"
+
+[android.finding.phone-wifi.detail]
+car = "Toque em *Permitir* no iPhone para que ele informe a senha da rede a este carro."
+tv = "Toque em *Permitir* no iPhone para que ele informe a senha da rede a esta TV."
+
+[android.finding.wifi-join]
+# {network}: the name of this device's own Wi-Fi network; {password}: its password.
+detail = "No iPhone, acesse *Ajustes* > *Wi-Fi* e toque em “{network}”. A senha é {password}."
+
+[android.finding.wifi-join.title]
+# The iPhone was sent to this device's own Wi-Fi network 30 seconds ago and has not joined.
+car = "Seu iPhone não entrou no Wi-Fi deste carro"
+tv = "Seu iPhone não entrou no Wi-Fi desta TV"
+
+[android.finding.notifications]
+title = "As notificações estão desativadas"
+detail = "Com outro app aberto, você não verá quando o CarPlay estiver pronto. Pressione Corrigir e escolha *Permitir*."
+
+[android.finding.microphone]
+title = "O microfone está desativado"
+detail = "A Siri e as pessoas para quem você liga não conseguem ouvir você. Pressione Corrigir e permita o acesso ao microfone."
+
+[android.finding.overlay]
+# Android's "display over other apps" permission is not granted.
+title = "O CarPlay não pode abrir sozinho"
+detail = "Permita a sobreposição a outros apps para que o CarPlay apareça quando seu iPhone se conectar. Pressione Corrigir."
+
+# The Android app's notification while CarPlay runs (a title, a line under it, its buttons),
+# and the alerts that bring CarPlay forward. Android shows them in plain text: no semibold.
+[android.notification]
+# The names of the two kinds of notification, in Android's settings for the app.
+channel = "Receptor"
+channel-alerts = "Alertas de conexão"
+# The notification's button: stops CarPlay until the app is opened again.
+stop = "Encerrar"
+# Under status.starting.
+starting = "Configurando o Wi-Fi e o Bluetooth"
+# The title while the receiver is stopped; the reason, in English, may follow under it.
+stopped = "Encerrado"
+# A new iPhone pairs: the title, and the line under it with the six-digit {code}.
+pairing = "Emparelhando"
+confirm-code = "Confirme o código {code} no iPhone"
+# CarPlay runs with {phone}, the iPhone's name: the title, and the line under it.
+connected = "Conectado a {phone}"
+running = "CarPlay em execução"
+# The line under it while the user went to Android from CarPlay's dock.
+showing-android = "Mostrando o Android; CarPlay em segundo plano"
+# The iPhone sets up CarPlay over Wi-Fi: the title, with {phone}.
+connecting = "Conectando a {phone}"
+# Under it, on a home network named {network}.
+joining-network = "O iPhone está se conectando por “{network}”"
+# The iPhone first talks to this device over Bluetooth: the title with {phone}, and the line
+# under it.
+talking = "Comunicando-se com {phone}"
+bluetooth = "Configurando por Bluetooth"
+# No iPhone is connected. "Pair a new iPhone" is the home screen's button (button.pair).
+waiting = "Aguardando o iPhone"
+waiting-detail = "Emparelhe um novo iPhone ou aguarde um emparelhado"
+# Alerts, when CarPlay cannot come forward by itself: tapping one shows it.
+ready = "O CarPlay está pronto. Toque para mostrá-lo."
+screen-back = "O iPhone retomou a tela. Toque para mostrar o CarPlay."
+
+[android.notification.joining]
+# Under android.notification.connecting: the iPhone joins this device's own Wi-Fi network.
+car = "O iPhone está entrando no Wi-Fi deste carro"
+tv = "O iPhone está entrando no Wi-Fi desta TV"
+
+# The Android app's own pages, opened from Settings > Device report: what this device
+# supports, and the log. Their titles, buttons and notes are translated; the report and the
+# log themselves stay in English, so they read the same whoever sends them.
+[android.report]
+# At the top of the Device report (settings.platform.device-report). "Save" is button.save.
+explanation = "O que este dispositivo oferece ao CarPlay. Salvar grava o relatório em um arquivo de texto no armazenamento do app e no registro."
+# After Save: {path}, the file it wrote.
+saved = "Salvo em {path}"
+# After Save failed: {reason}, in English.
+not-saved = "Não salvo: {reason}"
+# A button that makes the receiver's own kind of network (a Wi-Fi Direct group) and reports
+# how it went; the second while it runs.
+test-wifi-direct = "Testar Wi-Fi Direct"
+testing-wifi-direct = "Testando Wi-Fi Direct"
+# Under that button while CarPlay is stopped.
+test-explanation = "Cria um grupo Wi-Fi Direct em 5 GHz e depois em qualquer banda, como o CarPlay faria, e o remove."
+# The same while CarPlay runs, when the button is off.
+test-when-stopped = "Só funciona com o CarPlay encerrado: o teste cria e remove grupos."
+
+[android.log]
+# The log page's title, and the Device report's button that opens it.
+title = "Registro"
+# What the connected iPhone reports about itself: that page's title, and the Log page's
+# button that opens it.
+phone-reports = "Dados do telefone"
+# Empties the log.
+clear = "Limpar"
+empty = "Nada registrado ainda."
+no-phone = "Nenhum telefone conectado."
+
+# The dialog that asks for the home Wi-Fi network when the iPhone did not share it (a TV, or a
+# device on the home network): its name where Android hides it, and its password, which
+# Android never gives apps.
+[android.home-network]
+# The title when the name is asked for.
+title = "Wi-Fi de casa"
+# The title when only the password is: {network}, the network's name.
+password-title-named = "Senha de “{network}”"
+# The same when the name is not known.
+password-title = "Senha do Wi-Fi de casa"
+name-ethernet = "Este dispositivo está conectado por Ethernet, então o app não consegue ver o nome da sua rede Wi-Fi. Digite o nome como ele aparece no iPhone."
+name-hidden = "O Android não mostra a este app o nome da sua rede Wi-Fi. Digite o nome como ele aparece no iPhone."
+# The labels of the two fields.
+name-label = "Nome da rede"
+password-label = "Senha"
+# {network}: the network's name.
+password-named = "O iPhone pode precisar da senha de “{network}” para iniciar o CarPlay. O iPhone não a compartilhou, e o Android não permite que apps a leiam."
+password = "O iPhone pode precisar da senha do Wi-Fi de casa para iniciar o CarPlay. O iPhone não a compartilhou, e o Android não permite que apps a leiam."
+# Goes on without the password; the other button is button.save.
+skip = "Pular"
+
+# Short messages Android shows over the screen for a few seconds.
+[android.toast]
+# "Pair a new iPhone" could not open Android's dialog that makes this device visible over
+# Bluetooth.
+not-visible = "O Android não consegue tornar este dispositivo visível. Emparelhe o iPhone nas configurações de Bluetooth do Android."
+# Fix could not open Android's page for "display over other apps".
+no-permission-screen = "Este dispositivo não tem uma tela para essa permissão"

@@ -1,0 +1,30 @@
+# Runs the receiver at boot, as root: it needs neither `carplay setup` nor file
+# capabilities. Put the program where only root can change or read it (the MFi identity
+# and its private key are built into it):
+#   sudo install -o root -g root -m 700 carplay-x86_64 /usr/local/sbin/carplay
+# then: systemctl enable --now carplay
+[Unit]
+Description=Wireless CarPlay receiver
+Wants=bluetooth.service
+After=bluetooth.service network.target
+
+[Service]
+ExecStart=/usr/local/sbin/carplay
+# Pairing state lives in /var/lib/carplay.
+StateDirectory=carplay
+StateDirectoryMode=0700
+# Draw on the console without a desktop session; remove to use a Wayland or X11 session.
+Environment=SDL_VIDEODRIVER=kmsdrm
+Restart=on-failure
+RestartSec=5
+# Exit status 3: another receiver runs with this state directory. Starting again would not
+# end that one, so the unit stays stopped and its log names that receiver's process ID.
+RestartPreventExitStatus=3
+# SIGTERM makes the receiver take the access point down and restore Bluetooth. It gives
+# that 50 s (its steps run one after another, 47 s if each takes as long as it may);
+# systemd waits a little longer.
+KillSignal=SIGTERM
+TimeoutStopSec=55
+
+[Install]
+WantedBy=multi-user.target

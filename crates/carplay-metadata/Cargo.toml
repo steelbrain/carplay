@@ -1,0 +1,20 @@
+[package]
+name = "carplay-metadata"
+description = "Everything the phone reports besides video and audio (session state, iAP2 now playing, route guidance, calls), gathered into one JSON document; shared by the Linux receiver and the Android app."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+bytes.workspace = true
+plist.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+carplay-iap2 = { workspace = true, features = ["serde"] }
+
+[lints]
+workspace = true

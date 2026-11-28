@@ -1,0 +1,113 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.95"
+license = "MIT"
+publish = false
+
+[workspace.dependencies]
+# Internal crates
+carplay-mfi = { path = "crates/carplay-mfi" }
+carplay-iap2 = { path = "crates/carplay-iap2" }
+carplay-hap = { path = "crates/carplay-hap" }
+carplay-airplay = { path = "crates/carplay-airplay" }
+carplay-net = { path = "crates/carplay-net" }
+carplay-bluetooth = { path = "crates/carplay-bluetooth" }
+carplay-media = { path = "crates/carplay-media" }
+carplay-ui = { path = "crates/carplay-ui" }
+carplay-metadata = { path = "crates/carplay-metadata" }
+
+# The home screen (pure Rust; no default fonts, the UI embeds its own)
+egui = { version = "0.37", default-features = false }
+# The font reader egui uses: the home screen checks fallback fonts on the system with it
+skrifa = { version = "0.44", default-features = false, features = ["std"] }
+
+# Async / plumbing
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "io-util", "time", "sync", "signal", "process", "fs"] }
+futures = "0.3"
+bytes = "1"
+thiserror = "2"
+anyhow = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+plist = "1"
+serde_json = "1"
+hex = "0.4"
+jpeg-encoder = "0.7"
+uuid = { version = "1", features = ["v4"] }
+
+# Crypto (RustCrypto "digest 0.10 / rand_core 0.6" generation, kept consistent)
+sha1 = "0.10"
+sha2 = "0.10"
+hkdf = "0.12"
+aes = "0.8"
+ctr = "0.9"
+# ChaCha20-Poly1305 only (crates/carplay-hap/src/crypto.rs): assembly on ARM and x86_64.
+ring = { version = "0.17.14", default-features = false }
+p256 = { version = "0.13", features = ["ecdsa", "pkcs8", "pem"] }
+ed25519-dalek = { version = "2", features = ["rand_core"] }
+x25519-dalek = { version = "2", features = ["static_secrets"] }
+num-bigint = "0.4"
+rand_core = { version = "0.6", features = ["getrandom"] }
+der = "0.7"
+x509-cert = "0.2"
+cms = "0.2"
+zeroize = "1"
+subtle = "2"
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+missing_debug_implementations = "warn"
+rust_2018_idioms = { level = "warn", priority = -1 }
+unused_qualifications = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+module_name_repetitions = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+must_use_candidate = "allow"
+similar_names = "allow"
+too_many_lines = "allow"
+doc_markdown = "allow"
+
+[profile.release]
+# Fat LTO over one codegen unit: a fifth less code than thin LTO over four (the Linux
+# binary), a tenth less (the Android library); the build takes about a minute longer.
+lto = "fat"
+codegen-units = 1
+# For perf and backtraces; packaging/build-in-container.sh moves the line tables and the
+# symbol table out of the shipped binary into a .debug file next to it, and the Android
+# Gradle plugin strips the app's library.
+debug = "line-tables-only"
+# No panic = "abort": a panic ends only the task, thread or call it happens in (tokio tasks,
+# the video worker and the poisoned-lock recovery rely on that), and the cleanup in `Drop`
+# (firewall rule, access point, pid file) still runs.
+
+# Off the hot paths, optimized for size: the command line, D-Bus (BlueZ, NetworkManager),
+# Bluetooth, mDNS and RUST_LOG's filter. They run at start-up or a few times a session,
+# never per frame or per packet.
+[profile.release.package.bluer]
+opt-level = "z"
+[profile.release.package.clap_builder]
+opt-level = "z"
+[profile.release.package.dbus]
+opt-level = "z"
+[profile.release.package.dbus-crossroads]
+opt-level = "z"
+[profile.release.package.flume]
+opt-level = "z"
+[profile.release.package.mdns-sd]
+opt-level = "z"
+[profile.release.package.regex-automata]
+opt-level = "z"
+[profile.release.package.regex-syntax]
+opt-level = "z"

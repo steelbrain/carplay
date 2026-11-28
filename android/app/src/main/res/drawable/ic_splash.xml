@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Splash icon: the launcher glyph on the accent color, inside the 2/3 safe circle. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="@color/icon_background" />
+        </shape>
+    </item>
+    <item android:drawable="@drawable/ic_screen_glyph" />
+</layer-list>

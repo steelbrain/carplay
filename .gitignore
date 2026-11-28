@@ -1,0 +1,43 @@
+# This machine's operating rules and the identity authorization (see AGENTS.md): never commit
+AGENTS.local.md
+CLAUDE.local.md
+
+# Claude Code's local state (settings, agent worktrees)
+.claude/
+
+# MFi identities / key material: NEVER commit (see AGENTS.md)
+*.key
+*.pem
+*.p8
+*.pk8
+*.pkcs8
+*.der
+*.p7b
+*.p7
+*.p12
+*.pfx
+# Everything in an identities/ directory, at any depth, except the development identity.
+**/identities/*
+secrets/
+# The self-signed development identity is public on purpose (see
+# identities/dev-identity/README.md).
+!/identities/dev-identity/
+!/identities/dev-identity/README.md
+!/identities/dev-identity/certificate.p7b
+!/identities/dev-identity/identity.pk8
+
+# Packet captures may contain session keys or personal data
+*.pcap
+*.pcapng
+captures/
+
+# Build / runtime
+target/
+*.log
+
+# OS / editor
+.DS_Store
+*.swp
+
+# Release binaries (packaging/build-release.sh)
+dist/

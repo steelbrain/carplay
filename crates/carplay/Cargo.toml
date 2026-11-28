@@ -1,0 +1,61 @@
+[package]
+name = "carplay"
+description = "Wireless CarPlay receiver for Linux."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+# The single-file release (packaging/build-release.sh): SDL2, libavcodec, libavutil, libopus
+# and libdbus linked statically, so the binary needs only glibc and the system daemons.
+vendored = ["carplay-media/vendored", "carplay-bluetooth/vendored-dbus"]
+
+[[bin]]
+name = "carplay"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+bytes.workspace = true
+clap.workspace = true
+rand_core.workspace = true
+serde.workspace = true
+tokio.workspace = true
+toml.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+zeroize.workspace = true
+carplay-airplay.workspace = true
+carplay-hap.workspace = true
+carplay-media.workspace = true
+carplay-ui.workspace = true
+carplay-mfi = { workspace = true, features = ["embedded-identity"] }
+# Portable parts (configuration types, Wi-Fi channel helpers) are used everywhere.
+carplay-net.workspace = true
+# Portable: the shared-network rules are checked with the configuration.
+carplay-iap2 = { workspace = true, features = ["serde"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+futures.workspace = true
+carplay-bluetooth.workspace = true
+# What the phone reports, for the preview page (shared with the Android app).
+carplay-metadata.workspace = true
+# Users and groups, signals (same version as carplay-net's).
+nix = { version = "0.31", features = ["signal", "user"] }
+# Process and file capabilities, through safe wrappers of capget/capset/prctl/xattr.
+rustix = { version = "1", features = ["fs", "thread"] }
+jpeg-encoder.workspace = true
+plist.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+carplay-mfi = { workspace = true, features = ["testing"] }
+carplay-sim = { path = "../carplay-sim" }
+plist.workspace = true
+# Paused time, for the microphone's reopen waits.
+tokio = { workspace = true, features = ["test-util"] }
+
+[lints]
+workspace = true
