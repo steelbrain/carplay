@@ -2,14 +2,6 @@
 
 Two GitHub Actions workflows in `.github/workflows/`.
 
-> **Warning.** A release's APK and Linux binaries contain the MFi identity's private key
-> (in the APK's `lib/*/libcarplay_android.so`), and anyone who has one of those files can
-> extract it. A release asset can be downloaded by anyone who can read this repository.
-> **If the repository is ever made public, or shared with someone the identity's licence
-> does not cover, delete the releases first** (`gh release list`, then
-> `gh release delete <tag> --yes` for each). The release workflow's artifacts expire after
-> a day.
-
 ## `ci.yml`: every push and pull request
 
 Runs on a push to any branch and on pull requests. It reads no secrets; every build in it

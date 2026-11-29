@@ -143,9 +143,7 @@ The identity is a certificate (`certificate.p7b`) and its private key (`identity
   only the release workflow reads, on a `v*` tag. The owner sets those secrets; agents never
   upload them, and never print or copy them out of a workflow.
 - A binary or APK built with a real identity contains the private key: keep it mode 700,
-  and never publish or commit it. The release workflow attaches such an APK to a GitHub
-  release; `docs/ci.md` says to delete those releases before the repository is made public
-  or shared beyond what the identity's licence covers.
+  and never commit it.
 
 ## Third parties
 

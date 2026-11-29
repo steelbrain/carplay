@@ -79,10 +79,6 @@ feature), chosen as in every build ([building.md](building.md#the-mfi-identity))
 reject the development identity during iAP2 authentication; a build that carries it says so
 on the home screen ("This is a test build"), and the Device report names the identity.
 
-An APK built with a real identity contains its private key inside
-`lib/*/libcarplay_android.so`. Anyone who has the APK can extract it. Do not publish or hand
-out such a build, and do not commit it.
-
 ## Home screen
 
 The home screen is `crates/carplay-ui`, the Linux receiver's pages: the status with the steps

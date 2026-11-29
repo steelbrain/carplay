@@ -3,8 +3,6 @@
 //!
 //! The build takes `$CARPLAY_EMBED_IDENTITY_DIR`, else the git-ignored
 //! `identities/offline-mfi/`, else the checked-in development identity (see `build.rs`).
-//! A binary built with a real identity contains its private key: anyone who has the binary
-//! can extract it, so share such builds only as the identity's licence allows.
 
 use crate::{Error, Identity};
 

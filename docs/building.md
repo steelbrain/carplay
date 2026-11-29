@@ -23,12 +23,11 @@ at run time. It takes, in order (`crates/carplay-mfi/build.rs`):
    that carries it says so on its home screen ("This is a test build") and in
    `carplay check`.
 
-A binary or APK built with a real identity contains its private key, and anyone who has
-the file can extract it. Share such a build only as the identity's licence allows, keep the
-Linux binary mode 700, and never commit a real identity or a build that carries one
-(`.gitignore` covers `identities/` except the development identity, and the usual key file
-extensions). For development, `identity_dir` in the configuration file loads an identity
-directory at run time instead ([configuration.md](configuration.md#configuration-file-for-developers)).
+Keep a Linux binary built with a real identity mode 700, and never commit a real identity
+or a build that carries one (`.gitignore` covers `identities/` except the development
+identity, and the usual key file extensions). For development, `identity_dir` in the
+configuration file loads an identity directory at run time instead
+([configuration.md](configuration.md#configuration-file-for-developers)).
 
 ## Build from source
 
@@ -100,5 +99,4 @@ the release files for all three platforms with the MFi identity from the reposit
 secrets and attaches them to a GitHub release: the APK for Android and Android TV, signed
 with the release key from the secrets, and the [single-file Linux
 binaries](#single-file-release) for x86_64 and aarch64 with their notices and the FFmpeg and
-libopus source. [ci.md](ci.md) has the secrets to set and how to cut a release; the APK and
-the binaries contain the identity's private key.
+libopus source. [ci.md](ci.md) has the secrets to set and how to cut a release.

@@ -9,9 +9,6 @@
 # - Run by hand (workflow_dispatch): a dry run of the same builds with the public development
 #   identity and a debug key made on the runner, uploaded as workflow artifacts for three
 #   days. It reads no secrets and creates no release.
-#
-# The APK and the Linux binaries of a release contain the MFi private key: anyone who can
-# read this repository can download them. See docs/ci.md.
 name: Release
 
 on:
@@ -292,8 +289,6 @@ jobs:
           - \`$NAME-linux-x86_64\` and \`$NAME-linux-aarch64\`: the Linux receiver, one file per architecture, for Linux with glibc 2.31 or later.
           - \`NOTICES-<arch>.txt\`: the licences of what each Linux binary has built in. The \`ffmpeg-*\` and \`opus-*\` files are the source of the FFmpeg and libopus in them, with FFmpeg's configure logs.
           - \`.sha256\`: the SHA-256 of the file named.
-
-          The APK and both Linux binaries contain the MFi identity's private key: do not pass them on.
 
           Built from $GITHUB_SHA by $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID.
           EOF
