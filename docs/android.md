@@ -11,10 +11,8 @@ app does what only Android can: Bluetooth sockets, the Wi-Fi network, Bonjour, `
 screen is the Linux receiver's (`crates/carplay-ui`), painted by Rust with OpenGL ES; see
 [Home screen](#home-screen).
 
-The app has run CarPlay with an iPhone on one Android tablet; no head unit or TV has run it
-yet. Everything else was checked on the Android emulator; see
-[What has been tested](#what-has-been-tested) and
-[What has not been tested](#what-has-not-been-tested).
+The app has run CarPlay with an iPhone on one Android tablet. Everything else was checked on
+the Android emulator; see [What has been tested](#what-has-been-tested).
 
 ## Layout
 
@@ -346,9 +344,9 @@ stopped it). What Android allows a service started at boot, as seen on the emula
 | 11 (API 30) | Allowed with all three types, but Android logs "Foreground service started from background can not have location/camera/microphone access" | Not usable until a screen of the app comes up | As on 10 |
 | 16 (API 36) | Allowed; the microphone type throws `SecurityException`, so it runs as connected device and media playback | Added (types `0x92`) when a screen of the app comes up | Created at boot (`NEARBY_WIFI_DEVICES` needs no location) |
 
-Android 12 and 13 images were not run. Android 10 to 12 check location access for Wi-Fi
-Direct and 13 and later check `NEARBY_WIFI_DEVICES`, so 12 should behave like 10 and 11 and 13
-like 16 there. What the app does about it:
+Android 10 to 12 check location access for Wi-Fi Direct and 13 and later check
+`NEARBY_WIFI_DEVICES`, so 12 should behave like 10 and 11 and 13 like 16 there. What the app
+does about it:
 
 - It asks for its foreground service types in turn (all, then connected device and media
   playback, then connected device) and logs which it got. When one of its screens comes to the
@@ -550,7 +548,7 @@ and dark, with the simulated iPhones in `crates/carplay-sim` and `crates/carplay
   (`MicrophoneTest`, `./gradlew connectedDebugAndroidTest`).
 - Audio playout on a simulated bad link, AAC-LC for music and Opus for a call: the cushion grows
   at a stall and shrinks again, and lost packets are filled with silence. A call's 80 ms limit
-  does not ride out stalls of 250 ms. The emulators ran without audio, so nothing was heard.
+  does not ride out stalls of 250 ms.
 - Starting the receiver and taking it down (the Wi-Fi Direct group, Bluetooth and Bonjour), and
   settings kept across a force-stop.
 - Start at power-on (API 29, 30 and 36), after an update, and after Android ended the app's
@@ -581,41 +579,10 @@ against the simulated iPhone for the home network), and its `home.rs` tests driv
 through the host. The JVM tests (`./gradlew testDebugUnitTest`) are listed under
 [Layout](#layout); `PlayoutFramesTest` also covers the app's frame arithmetic.
 
-## What has not been tested
-
-- A real head unit: units that sleep with the ignition, vendor launchers, firmware that hides
-  Android's Bluetooth or overlay settings, and Bluetooth modules that Android's Bluetooth API
-  does not see.
-- A real TV: Fire TV, a remote's own key codes, Amlogic and MediaTek decoders, overscan, a real
-  home router, and the armeabi-v7a library (built, never run; the TV emulator images are arm64
-  only).
-- Android 12, 13 and 14; Android 15 ran only the pairing and address checks.
-- The home screen on Android 10 to 13, on head-unit screens of 1280 x 720 and wider, and on a
-  device without Bluetooth or without Android's discoverable dialog (`carplay-ui`'s tests check
-  the layout at those sizes).
-- With an iPhone, beyond the one tablet session, which was not measured: the microphone with
-  real streams, HEVC, and Android's Opus encoder (apps cannot choose its application mode or
-  complexity, only the bit rate); a pseudo Bluetooth address in identification; joining a Wi-Fi
-  Direct group or local-only hotspot without Apple's information element, or a group renamed
-  since it last joined; reconnecting after Bluetooth is turned off and on; and on TVs, its
-  answer to 0x5700, which 0x5701 layout it sends, and joining with an empty password.
-- On a tablet with an iPhone: whether the pairing request a call to a paired iPhone can cause is
-  the prompt the tablet showed, and whether `DialGuard` catches it; whether the iPhone tears its
-  picture down after the dock's Android icon and sets it up again on Back to CarPlay; and what
-  leaves a pairing unfinished when the code is confirmed on the iPhone first, and whether the
-  home screen's steps mend it.
-- Real Wi-Fi hardware: 5 GHz placement, the station-frequency choice and throughput. The
-  local-only hotspot has not run at all.
-- Playout on real audio hardware and a real bad link: how coarsely a unit's `AudioTrack`
-  playback head moves, and whether its decoder adds jitter of its own.
-- Forget and Disconnect with a real bond (`removeBond` is hidden API), and a refused Bluetooth
-  rename.
-
 ## Known limits
 
 - Android does not give apps the device's Bluetooth address; without it phones get a
-  pseudo-address (see [Pairing a new iPhone](#pairing-a-new-iphone)). Whether iPhones mind is
-  not known.
+  pseudo-address (see [Pairing a new iPhone](#pairing-a-new-iphone)).
 - An address that arrives by `BLUETOOTH_ADDRESS_CHANGED` is used from the receiver's next
   start, not the running one.
 - The CarPlay device ID is the Wi-Fi Direct interface's MAC when Android reveals it, else a

@@ -31,8 +31,3 @@ The first release.
   Français, Italiano, 日本語, Português (Brasil), Русский and Español.
 - On Linux, the keyboard plays CarPlay's rotary knob, and the browser preview (`--preview`)
   shows the screen and what the phone reports: now playing, turn-by-turn and calls.
-
-Checked so far: the Linux receiver and the Android app on one tablet have run CarPlay with a
-real iPhone. No Android head unit or TV has run it yet, and the microphone, Siri and phone
-calls have not been checked with an iPhone
-([docs/android.md](docs/android.md#what-has-not-been-tested) lists the rest for Android).

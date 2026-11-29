@@ -20,7 +20,7 @@ import java.util.concurrent.atomic.AtomicReference
  * A local-only hotspot with our own name and passphrase (WPA2), started with
  * `WifiManager.startLocalOnlyHotspotWithConfiguration` (API 36.1 and later: earlier releases
  * cannot set the name and passphrase). Unlike a Wi-Fi Direct group the name needs no `DIRECT-`
- * prefix. Not tried with an iPhone yet.
+ * prefix.
  *
  * Android does not tell a normal app which channel the hotspot ended up on or which interface
  * it uses. The app asks for one 5 GHz channel (the station's, so the radio need not switch

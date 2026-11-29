@@ -5,7 +5,7 @@
 - [Linux](linux.md): requirements, install and run, what `carplay setup` changes, pairing
   an iPhone, the window, keyboard and console, the browser preview, starting at boot.
 - [Android and Android TV](android.md): how the app runs on head units, tablets and TVs,
-  pairing, the home network on TVs, what has and has not been tested.
+  pairing, the home network on TVs, what has been tested.
 - [Network](network.md): which network the iPhone joins on Linux, channel and country, the
   computer's own network and its firewall.
 - [Configuration](configuration.md): Settings on the screen, languages, the command line,

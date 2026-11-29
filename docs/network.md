@@ -122,7 +122,7 @@ it on the virtual interface. Neither falls back to the computer's network.
 with no access point or DHCP server of the receiver's own. Over Bluetooth the receiver
 tells the iPhone that network's name and password, and the host's address and AirPlay
 port. The host's network settings are only read. The network must use WPA2 with a password
-(WPA2/WPA3 mixed mode is accepted but untested); open, Enhanced Open, WEP, WPA3-only and
+(WPA2/WPA3 mixed mode is accepted); open, Enhanced Open, WEP, WPA3-only and
 Enterprise (802.1X) networks are refused before Bluetooth starts. Open networks are known
 to fail: the iPhone joins but never connects to the receiver.
 

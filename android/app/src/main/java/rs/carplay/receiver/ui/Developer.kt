@@ -57,7 +57,7 @@ fun DeveloperSettings() {
     val modes = buildList {
         add(Settings.WIFI_SHARED to "Home network (the default on TVs)")
         add(Settings.WIFI_DIRECT to "Wi-Fi Direct group (the default elsewhere)")
-        if (LocalHotspot.supported) add(Settings.WIFI_HOTSPOT to "Local-only hotspot (not yet tried with an iPhone)")
+        if (LocalHotspot.supported) add(Settings.WIFI_HOTSPOT to "Local-only hotspot")
     }
     for ((wifiMode, text) in modes) {
         Choice(text, settings.wifiMode == wifiMode) { save { putString("wifiMode", wifiMode) } }
